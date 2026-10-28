@@ -19,6 +19,7 @@ Keystatic is the editor for those files, at `/keystatic`. The schema (what each 
 - **Photos** are shown at their own ratio and never cropped. Fill in title, place, date and camera.
   - **File name** is what Quiet prints in its captions. Keystatic stores every upload as `image.<ext>`, so type the camera's file name here (e.g. `IMG_3849.jpg`).
   - **Order** is optional. Without it, the newest date comes first.
+  - **Many photos at once:** put the files (JPEG, PNG, TIFF, WebP, AVIF; export iPhone HEIC as JPEG) in `inbox/photos/` and run `npm run add-photos` (`-- --dry-run` to preview, `-- --commit` to commit them in one go). Each becomes a Photos entry with its image prepared (≤ 3200 px, quality 90, no GPS), camera and date from the EXIF, the original file name as **File name**, and `[placeholders]` for title and place to fill in here. The originals move to `inbox/photos/added/`.
 - **Journal** posts have a **Kind**: essay, note or video.
   - Video posts get their own fields: host, URL, duration, poster and chapters. Each chapter title should match a `## heading` in the text.
   - In the text, two images in one paragraph make a pair.

@@ -13,7 +13,8 @@
     "test": "node --experimental-strip-types --no-warnings --import ./scripts/lib/ts.mjs --test tests/*.test.mjs",
     "check:content": "node --experimental-strip-types --no-warnings --import ./scripts/lib/ts.mjs scripts/check-content.mjs",
     "placeholders": "node scripts/placeholders.mjs",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "add-photos": "node scripts/add-photos.mjs"
   },
   "dependencies": {
     "@keystatic/core": "0.6.9",

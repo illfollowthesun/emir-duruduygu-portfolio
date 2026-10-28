@@ -31,3 +31,6 @@ next-env.d.ts
 Claude outputs/
 _to_delete/
 /review-shots/
+
+# photos waiting for npm run add-photos (originals end up in inbox/photos/added/)
+/inbox/
