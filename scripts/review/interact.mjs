@@ -1,6 +1,6 @@
 // End-to-end behaviour checks against a running site (default http://localhost:3100):
 // first visit picks + persists a skin, skin switch (curtain → reload → new skin), Quiet accent persists,
-// Quiet player, Soft Club release picker, Modernist contact form, Istanbul clock, Home LCP, console errors.
+// Quiet player (live track or fallback), Soft Club release picker, Modernist contact form, Istanbul clock, Home LCP, console errors.
 //   node scripts/review/interact.mjs [--base http://localhost:3100]
 import { evaluate, launch, sleep } from './cdp.mjs'
 import { SKINS } from './skins.mjs'
@@ -60,16 +60,22 @@ try {
   s = await state()
   check('accent persists across reload', s.acc === '1' && JSON.parse(s.stored).acc === 1, `${s.acc} ${s.stored}`)
 
-  // 4. Quiet player: pause, next track
-  const lcd = () => evaluate(cdp, `document.querySelector('[class*="lcdStatus"]')?.textContent || ''`)
-  await click('button[aria-label="Pause"]')
-  await sleep(150)
-  const paused = await lcd()
-  await click('button[aria-label="Next track"]')
-  await sleep(150)
-  const next = await lcd()
-  check('Quiet player pauses', paused.includes('PAUSED'), paused)
-  check('Quiet player next track', next.includes('NOW PLAYING') && next.includes('TRK 02'), next)
+  // 4. Quiet player: the live Spotify track with "Open in Spotify" + search links, or About's album
+  // as "Last on repeat" with no buttons
+  const player = await evaluate(
+    cdp,
+    `(() => { const status = document.querySelector('[class*="lcdStatus"]')?.textContent || ''
+      const hrefs = [...document.querySelectorAll('[class*="controls"] a')].map((a) => a.href)
+      return { status, hrefs } })()`,
+  )
+  const live = player.status.includes('NOW PLAYING')
+  check(
+    'Quiet player shows the live track or the fallback',
+    live
+      ? player.hrefs.length === 3 && player.hrefs[0].startsWith('https://open.spotify.com/')
+      : player.status.includes('LAST ON REPEAT') && player.hrefs.length === 0,
+    `${player.status} · ${player.hrefs.length} links`,
+  )
 
   // 5. switch skin Quiet → Modernist through the menu: curtain, reload, new skin, accent reset
   await click('button[aria-controls="style-menu"]')

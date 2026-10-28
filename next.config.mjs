@@ -37,7 +37,8 @@ const nextConfig = {
     qualities: [75, 85],
     minimumCacheTTL: 60 * 60 * 24 * 60,
     dangerouslyAllowSVG: false,
-    remotePatterns: directusHosts,
+    // Spotify album covers in the now-playing players (components/site/AlbumArt)
+    remotePatterns: [...directusHosts, { protocol: 'https', hostname: 'i.scdn.co', pathname: '/image/**' }],
     // content images carry ?v=<content hash> (lib/content/files) so a replaced photo is never served
     // from cache; every other local image is used without a query string
     localPatterns: [{ pathname: '/content/**' }, { pathname: '/**', search: '' }],

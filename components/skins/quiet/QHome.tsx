@@ -10,7 +10,7 @@ import s from './QHome.module.css'
 /** equal-area prints: width ∝ √(area · w/h), like the reference */
 const basis = (w: number, h: number) => Math.round(Math.sqrt((150000 * w) / h))
 
-export default function QHome({ hero, photos, others, posts, projects }: HomeData) {
+export default function QHome({ hero, photos, others, posts, projects, listening }: HomeData) {
   const prints = [hero, ...others].filter(Boolean).slice(0, 3) as NonNullable<typeof hero>[]
   const indexOf = (id: string) => photos.findIndex((p) => p.id === id)
 
@@ -133,7 +133,7 @@ export default function QHome({ hero, photos, others, posts, projects }: HomeDat
         <div className={s.side}>
           <p className={`${s.label} ${s.deskOnly}`}>➤ not a portfolio. more like a windowsill.</p>
           <div className={s.sideStack}>
-            <QuietPlayer />
+            <QuietPlayer listening={listening} />
             <div className={s.noteWrap}>
               <aside className={s.note} aria-label="Note to self">
                 <span className={s.noteTape} aria-hidden="true" />

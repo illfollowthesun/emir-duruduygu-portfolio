@@ -309,8 +309,11 @@
 }
 
 .lcdTrack {
+  overflow: hidden;
   margin-top: 8px;
   font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .lcdRow {
@@ -384,11 +387,30 @@
   transform: translate(1px, 1px);
 }
 
-.vol {
-  margin-left: auto;
+/* "Open in Spotify" — the one real control */
+.open {
+  width: auto;
+  display: inline-flex;
+  gap: 8px;
+  padding: 0 14px;
   font-family: var(--pixel);
-  font-size: 13px;
+  text-decoration: none;
+}
+
+/* the same song elsewhere (search links) */
+.alsoOn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
   color: var(--mut);
+  font-size: 13px;
+}
+
+.alsoOn a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /* the paper note */
@@ -616,13 +638,10 @@
   }
 
   .playerBody {
-    display: flex;
-    gap: 10px;
     padding: 12px;
   }
 
   .lcd {
-    flex: 1;
     padding: 10px 12px;
   }
 
@@ -652,21 +671,7 @@
   }
 
   .controls {
-    margin-top: 0;
-  }
-
-  .toggle {
-    width: 52px;
-    height: 100%;
-    font-size: 16px;
-  }
-
-  .toggle:hover {
-    background: var(--bar);
-  }
-
-  .toggle:active {
-    background: var(--hi);
+    margin-top: 10px;
   }
 
   .journalBody,

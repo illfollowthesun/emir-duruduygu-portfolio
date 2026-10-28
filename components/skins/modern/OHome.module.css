@@ -158,20 +158,47 @@
   padding: 14px;
 }
 
+/* live: the whole cell opens the song on Spotify */
+.playerLink {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.playerLink:hover {
+  background: var(--hover);
+}
+
+.cover {
+  display: block;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
 .track {
+  flex: 1;
   min-width: 0;
 }
 
 .trackTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-weight: 800;
   font-size: 20px;
   line-height: 1.15;
 }
 
 .trackArtist {
+  overflow: hidden;
   margin-top: 4px;
   font-size: 14px;
   color: var(--mut);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .trackTime {
@@ -185,7 +212,22 @@
 .progress {
   height: 4px;
   margin: 0 14px 14px;
-  background: linear-gradient(90deg, var(--acc) 0 62%, var(--rule) 62%);
+  background: var(--rule);
+}
+
+/* advanced once a second between polls (components/site/useNowPlaying) */
+.progressBar {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+  transform-origin: left;
+  transition: transform 1s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressBar {
+    transition: none;
+  }
 }
 
 /* ── hero frame ────────────────────────────────────────── */
@@ -939,8 +981,9 @@
     display: block;
   }
 
-  .track {
-    flex: 1;
+  .cover {
+    width: 40px;
+    height: 40px;
   }
 
   .trackTitle {

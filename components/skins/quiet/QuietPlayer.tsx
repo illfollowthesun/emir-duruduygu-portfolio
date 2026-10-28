@@ -1,12 +1,13 @@
 'use client'
 
-// softsignal.fm — the Quiet home player. Visual only (no audio): play/pause and prev/next work,
-// with a track counter and a PAUSED state (README "Quiet home player").
-import { useState } from 'react'
+// softsignal.fm — the Quiet home player (README "Quiet home player"): the live Spotify track on the LCD
+// (title — artist, elapsed / length, segment progress), "Open in Spotify" plus search links for the same
+// song on YouTube and Bandcamp. When nothing plays, the LCD shows About's "listening" album as
+// "Last on repeat" with no buttons; without one, the window is left out.
+import { useNowPlaying } from '@/components/site/useNowPlaying'
+import { formatTime, fraction, nowPlayingView, searchLinks } from '@/lib/now-playing'
 import Window from './Window'
 import s from './QHome.module.css'
-
-const TRACKS = 12
 
 const Segments = ({ total, lit, className }: { total: number; lit: number; className: string }) => (
   <span className={className} aria-hidden="true">
@@ -16,10 +17,15 @@ const Segments = ({ total, lit, className }: { total: number; lit: number; class
   </span>
 )
 
-export default function QuietPlayer() {
-  const [playing, setPlaying] = useState(true)
-  const [track, setTrack] = useState(1)
-  const trk = `TRK ${String(track).padStart(2, '0')}`
+const external = { target: '_blank', rel: 'noopener noreferrer' }
+
+export default function QuietPlayer({ listening }: { listening: string }) {
+  const view = nowPlayingView(useNowPlaying(), listening)
+  if (view.kind === 'hidden') return null
+  const t = view.kind === 'live' ? view.track : null
+  const line = view.kind === 'live' ? `${view.track.title} — ${view.track.artist}` : view.text
+  const done = t ? fraction(t) : 0
+  const links = t && searchLinks(t)
   return (
     <Window
       icon={<span className={s.accStar}>★</span>}
@@ -30,53 +36,36 @@ export default function QuietPlayer() {
     >
       <div className={s.lcd}>
         <div className={`${s.lcdStatus} ${s.deskOnly}`}>
-          <span>{playing ? 'NOW PLAYING' : 'PAUSED'}</span>
-          <span>{trk}</span>
+          <span>{t ? 'NOW PLAYING' : 'LAST ON REPEAT'}</span>
+          {t && <span>SPOTIFY</span>}
         </div>
-        <div className={s.lcdTrack}>[track] — [artist]</div>
+        <div className={s.lcdTrack}>{line}</div>
         <div className={s.lcdRow}>
           <span className={s.lcdTime}>
             <span aria-hidden="true">88:88</span>
-            <span className={s.lcdTimeOn}>02:14</span>
+            {t && <span className={s.lcdTimeOn}>{formatTime(t.progress)}</span>}
           </span>
-          <span className={s.lcdTotal}>/ [07:08]</span>
+          {t && <span className={s.lcdTotal}>/ {formatTime(t.duration)}</span>}
         </div>
-        <Segments total={18} lit={7} className={`${s.segs} ${s.deskOnly}`} />
-        <Segments total={12} lit={5} className={`${s.segs} ${s.mobOnly}`} />
-        <span className="sr-only" aria-live="polite">
-          {playing ? 'Playing' : 'Paused'}, track {track} of {TRACKS}
-        </span>
+        <Segments total={18} lit={Math.round(done * 18)} className={`${s.segs} ${s.deskOnly}`} />
+        <Segments total={12} lit={Math.round(done * 12)} className={`${s.segs} ${s.mobOnly}`} />
       </div>
-      <div className={s.controls}>
-        <button
-          type="button"
-          className={`${s.ctl} ${s.deskOnly}`}
-          aria-label="Previous track"
-          onClick={() => {
-            setTrack((t) => (t > 1 ? t - 1 : TRACKS))
-            setPlaying(true)
-          }}
-        >
-          ⏮
-        </button>
-        <button type="button" className={`${s.ctl} ${s.toggle}`} aria-label={playing ? 'Pause' : 'Play'} onClick={() => setPlaying((p) => !p)}>
-          {playing ? '⏸' : '▶'}
-        </button>
-        <button
-          type="button"
-          className={`${s.ctl} ${s.deskOnly}`}
-          aria-label="Next track"
-          onClick={() => {
-            setTrack((t) => (t < TRACKS ? t + 1 : 1))
-            setPlaying(true)
-          }}
-        >
-          ⏭
-        </button>
-        <span className={`${s.vol} ${s.deskOnly}`} aria-hidden="true">
-          VOL ▪▪▪▪▫
-        </span>
-      </div>
+      {t && links && (
+        <div className={s.controls}>
+          <a href={t.songUrl} {...external} className={`${s.ctl} ${s.open}`}>
+            Open in Spotify <span aria-hidden="true">↗</span>
+          </a>
+          <span className={s.alsoOn}>
+            <a href={links.youtube} {...external} className={s.accLink}>
+              YouTube
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href={links.bandcamp} {...external} className={s.accLink}>
+              Bandcamp
+            </a>
+          </span>
+        </div>
+      )}
     </Window>
   )
 }

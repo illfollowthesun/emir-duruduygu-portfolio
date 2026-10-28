@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import type { AboutData } from '@/lib/routes/about'
 import JewelCase from './JewelCase'
+import SoftListening from './SoftListening'
 import s from './SAbout.module.css'
 
 export default function SAbout({ about: a, email, links, building, latest }: AboutData) {
@@ -19,7 +20,6 @@ export default function SAbout({ about: a, email, links, building, latest }: Abo
     ...(building ? [{ k: 'Building', v: `${building.name} · ${building.status}`, href: building.href }] : []),
     ...(latest ? [{ k: 'Latest', v: latest.title, href: latest.href }] : []),
     { k: 'Shooting', v: a.shooting || '[Series — placeholder]', href: '/gallery' },
-    { k: 'Listening', v: a.listening || '[Album — placeholder]', href: null },
   ]
   return (
     <div className={s.page}>
@@ -90,6 +90,7 @@ export default function SAbout({ about: a, email, links, building, latest }: Abo
                 </li>
               )
             })}
+            <SoftListening listening={a.listening} />
           </ul>
           <ul className={`${s.socials} ${s.deskOnly}`}>
             {links.map((l) => (

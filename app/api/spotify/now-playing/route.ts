@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { NOT_PLAYING, toNowPlaying, type NowPlaying } from '@/lib/now-playing'
 
 const client_id = process.env.SPOTIFY_CLIENT_ID
 const client_secret = process.env.SPOTIFY_CLIENT_SECRET
@@ -7,6 +8,14 @@ const refresh_token = process.env.SPOTIFY_REFRESH_TOKEN
 const basic = Buffer.from(`${client_id}:${client_secret}`).toString('base64')
 const NOW_PLAYING_ENDPOINT = 'https://api.spotify.com/v1/me/player/currently-playing'
 const TOKEN_ENDPOINT = 'https://accounts.spotify.com/api/token'
+
+// Asked on every request, never prerendered at build time
+export const dynamic = 'force-dynamic'
+
+// The CDN keeps a reply for 30 s and serves it stale for 60 s more while it refreshes, so Spotify is
+// asked about twice a minute however many visitors there are. The players poll every 30 s.
+const reply = (body: NowPlaying) =>
+  NextResponse.json(body, { headers: { 'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=60' } })
 
 async function getAccessToken() {
   const response = await fetch(TOKEN_ENDPOINT, {
@@ -35,58 +44,22 @@ async function getNowPlaying() {
 }
 
 export async function GET() {
-  try {
-    // Check if credentials are configured
-    if (!client_id || !client_secret || !refresh_token) {
-      return NextResponse.json(
-        { isPlaying: false, error: 'Spotify credentials not configured' },
-        { status: 200 }
-      )
-    }
+  // Not configured: quietly nothing playing (the players fall back to About's "listening")
+  if (!client_id || !client_secret || !refresh_token) return reply(NOT_PLAYING)
 
+  try {
     const response = await getNowPlaying()
 
-    // No content - nothing playing
-    if (response.status === 204 || response.status > 400) {
-      return NextResponse.json({ isPlaying: false })
+    // 204 = nothing playing; errors (expired token, rate limit) read the same to visitors
+    if (response.status === 204) return reply(NOT_PLAYING)
+    if (!response.ok) {
+      console.error('Spotify API error: status', response.status)
+      return reply(NOT_PLAYING)
     }
 
-    const song = await response.json()
-
-    // Check if it's actually playing
-    if (!song.is_playing) {
-      return NextResponse.json({ isPlaying: false })
-    }
-
-    // Check if it's a track (not podcast, etc.)
-    if (song.currently_playing_type !== 'track') {
-      return NextResponse.json({ isPlaying: false })
-    }
-
-    const isPlaying = song.is_playing
-    const title = song.item.name
-    const artist = song.item.artists.map((a: { name: string }) => a.name).join(', ')
-    const album = song.item.album.name
-    const albumImageUrl = song.item.album.images[0]?.url
-    const songUrl = song.item.external_urls.spotify
-    const progress = song.progress_ms
-    const duration = song.item.duration_ms
-
-    return NextResponse.json({
-      isPlaying,
-      title,
-      artist,
-      album,
-      albumImageUrl,
-      songUrl,
-      progress,
-      duration,
-    })
+    return reply(toNowPlaying(await response.json()))
   } catch (error) {
     console.error('Spotify API error:', error)
-    return NextResponse.json(
-      { isPlaying: false, error: 'Failed to fetch now playing' },
-      { status: 200 }
-    )
+    return reply(NOT_PLAYING)
   }
 }

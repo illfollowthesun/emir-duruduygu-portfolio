@@ -4,6 +4,7 @@ import ContentImage from '@/components/site/ContentImage'
 import { catalogueNo, type HomeData } from '@/lib/routes/home'
 import type { Photo } from '@/lib/content/types'
 import ModernContactForm from './ModernContactForm'
+import ModernPlayer from './ModernPlayer'
 import Placeholder from './Placeholder'
 import s from './OHome.module.css'
 
@@ -15,7 +16,7 @@ const FRAME_SIZES = [
 
 const clip = (t: string, n = 48) => (t.length > n ? `${t.slice(0, n - 1).trim()}…` : t)
 
-export default function OHome({ hero, heroIndex, photos, others, posts, projects, moodCount }: HomeData) {
+export default function OHome({ hero, heroIndex, photos, others, posts, projects, moodCount, listening }: HomeData) {
   const lab = projects[0]
   const status = [
     `Gallery · ${photos.length} frames`,
@@ -60,24 +61,7 @@ export default function OHome({ hero, heroIndex, photos, others, posts, projects
             <dd>Photographs · hardware · clothes</dd>
           </div>
         </dl>
-        <div className={s.player}>
-          <div className={s.playerHead}>
-            <span>NOW PLAYING</span>
-            <span className={s.spotify}>
-              <span className={s.square} aria-hidden="true" />
-              SPOTIFY
-            </span>
-          </div>
-          <div className={s.playerBody}>
-            <span className={`${s.square} ${s.mobOnly}`} aria-hidden="true" />
-            <div className={s.track}>
-              <div className={s.trackTitle}>[Track title]</div>
-              <div className={s.trackArtist}>[Artist]</div>
-            </div>
-            <div className={s.trackTime}>02:38</div>
-          </div>
-          <div className={s.progress} aria-hidden="true" />
-        </div>
+        <ModernPlayer listening={listening} />
       </section>
 
       {/* Hero frame */}

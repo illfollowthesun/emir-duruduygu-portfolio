@@ -132,6 +132,27 @@ a.nowRow:hover {
   background: rgba(255, 255, 255, 0.55);
 }
 
+/* Listening, live from Spotify */
+.live {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cover {
+  display: block;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: -6px 0;
+  object-fit: contain;
+}
+
+.by {
+  font-weight: 400;
+  color: var(--mut);
+}
+
 .socials {
   display: flex;
   flex-wrap: wrap;
