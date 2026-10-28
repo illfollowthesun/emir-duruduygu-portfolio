@@ -39,6 +39,7 @@ export default function OrigGallery({ photos, mood }: GalleryData) {
                         image={p.image}
                         className={s.img}
                         eager={i < 4}
+                        quality={85}
                         sizes="(max-width: 760px) calc(50vw - 26px), (max-width: 1440px) 21vw, 282px"
                       />
                     ) : (

@@ -49,7 +49,7 @@ export default function OrigHome({ hero, photos, posts }: HomeData) {
           <Link href={`/gallery/${hero.id}`} className={s.heroPhoto} data-allow-crop="">
             <span className={s.heroFrame}>
               {hero.image ? (
-                <ContentImage image={hero.image} className={s.heroImg} sizes="(max-width: 760px) 100vw, 50vw" priority />
+                <ContentImage image={hero.image} className={s.heroImg} sizes="(max-width: 760px) 100vw, 50vw" priority quality={85} />
               ) : (
                 <span className={s.heroPh} />
               )}

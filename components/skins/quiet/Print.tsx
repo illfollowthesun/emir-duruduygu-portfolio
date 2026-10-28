@@ -20,6 +20,7 @@ export default function Print({
   sizes,
   priority,
   eager,
+  quality,
   basis,
   className,
   href,
@@ -37,6 +38,8 @@ export default function Print({
   priority?: boolean
   /** above the fold: load eagerly without a preload */
   eager?: boolean
+  /** next/image quality: 85 for gallery photos and the home hero */
+  quality?: 75 | 85
   /** flex-basis in px when prints share a row (equal-area layout) */
   basis?: number
   className?: string
@@ -57,7 +60,7 @@ export default function Print({
       {tape && <span className={s.tape} aria-hidden="true" />}
       <span className={s.card}>
         {photo.image ? (
-          <ContentImage image={photo.image} className={s.img} sizes={sizes} priority={priority} eager={eager} />
+          <ContentImage image={photo.image} className={s.img} sizes={sizes} priority={priority} eager={eager} quality={quality} />
         ) : (
           <span className={s.ph} style={{ aspectRatio: `${photo.w} / ${photo.h}` }}>
             {photo.ratio} · placeholder

@@ -167,6 +167,7 @@ export default function SHome(props: SHomeProps) {
             count={r.id === 'dd01' ? pad(photos.length, 2) : undefined}
             sizes={CASE_SIZES}
             priority={r.id === 'dd01'}
+            quality={r.id === 'dd01' ? 85 : undefined}
           />
         </div>
         <div className={s.heroText}>

@@ -17,7 +17,7 @@ export interface MockPhoto {
 
 export const photos: MockPhoto[] = [
   { id: 'p01', src: '/content/photos/p01/IMG_3849.webp', file: 'IMG_3849.webp', w: 960, h: 640 },
-  { id: 'p02', src: '/content/photos/p02/harbor.png', file: 'harbor.png', w: 1440, h: 960 },
+  { id: 'p02', src: '/content/photos/p02/harbor.jpg', file: 'harbor.png', w: 1440, h: 960 },
   { id: 'p03', src: null, file: 'frame_03.jpg', w: 4, h: 5 },
   { id: 'p04', src: null, file: 'frame_04_pano.jpg', w: 3, h: 1, title: '[Panorama title]' },
   { id: 'p05', src: null, file: 'frame_05.jpg', w: 1, h: 1 },
@@ -220,7 +220,7 @@ export const projects = [
 
 // The portrait is the old site's About photo (public/content/about/emir-profile.jpg, also in the handoff assets).
 export const about = {
-  portrait: { src: '/content/about/emir-profile.jpg', w: 2400, h: 1800, alt: 'Emir Duruduygu' },
+  portrait: { src: '/content/about/emir-profile.jpg', w: 1200, h: 900, alt: 'Emir Duruduygu' },
   summary: '[A short paragraph about you, your studies and what you are working towards — placeholder]',
   // the live site's About text (OrigAbout.dc.html)
   body: [

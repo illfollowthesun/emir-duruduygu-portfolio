@@ -48,6 +48,7 @@ export default function OGallery({ photos, mood }: GalleryData) {
                       image={p.image}
                       className={s.img}
                       eager={i < 3}
+                      quality={85}
                       sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1100px) 46vw, (max-width: 1440px) 30vw, 432px"
                     />
                   ) : (

@@ -54,6 +54,7 @@ export default function SGallery({ photos, mood }: GalleryData) {
                         image={p.image}
                         className={s.img}
                         eager={i < 3}
+                        quality={85}
                         sizes="(max-width: 760px) calc(50vw - 23px), (max-width: 1100px) 46vw, (max-width: 1440px) 29vw, 420px"
                       />
                     ) : (

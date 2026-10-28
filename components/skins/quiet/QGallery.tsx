@@ -112,6 +112,7 @@ export default function QGallery({ photos, mood }: GalleryData) {
                           tiltMobile={k(i) * 0.7}
                           tape={i === 0 ? '28px' : i === 4 ? '40%' : undefined}
                           eager={i < 3}
+                          quality={85}
                           sizes="(max-width: 760px) calc(100vw - 80px), (max-width: 1100px) 40vw, 300px"
                         />
                       </div>

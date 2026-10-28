@@ -57,6 +57,7 @@ export default function QHome({ hero, photos, others, posts, projects, listening
               tape={i === 0 ? '24px' : undefined}
               basis={basis(p.w, p.h)}
               priority={i === 0}
+              quality={i === 0 ? 85 : undefined}
               className={s[`print${i + 1}`]} /* tilt per breakpoint lives in QHome.module.css */
               sizes={`(max-width: 760px) calc(100vw - 64px), ${basis(p.w, p.h)}px`}
             />

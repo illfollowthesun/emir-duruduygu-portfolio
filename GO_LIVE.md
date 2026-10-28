@@ -130,15 +130,16 @@ Follow **KEYSTATIC.md → Setting up GitHub mode**: create the GitHub App, insta
 ## 8. Images, and when to move them to Cloudflare R2
 
 Photos live in the repo (`public/content/<collection>/<address>/`). Before committing locally added photos, run `npm run images`:
-- it resizes to ≤ 2560 px on the long edge at quality 82;
+- it resizes photos (gallery, journal) to ≤ 3200 px on the long edge at quality 90, so film grain survives; UI images (Lab, moodboard) to 2560 px at 82, the About portrait to 1200 px;
+- it warns about PNG photos over 300 KB (a photo belongs in JPEG or WebP);
 - it turns the pixels upright, drops EXIF (including GPS) and keeps the colour profile;
 - it never recompresses a file twice.
 
 Every image URL carries a content hash (`?v=…`), so replacing a photo is never hidden by a cache.
 
-Git keeps every version of every photo forever, and every Vercel build clones the repo and uploads `public/`. Today that's 1.7 MB of content images, which is fine for a long time. **Plan the move to R2 when any of these happens:**
+Git keeps every version of every photo forever, and every Vercel build clones the repo and uploads `public/`. Today that's 0.5 MB of content images, which is fine for a long time. **Plan the move to R2 when any of these happens:**
 
-- **`public/content` passes about 300 MB**, roughly 300–400 photos at 2560 px. `npm run images` prints the total and warns at 300 MB.
+- **`public/content` passes about 300 MB**, roughly 100–250 photos at 3200 px and quality 90 (about 1–3 MB each; grainy film scans at the top end). `npm run images` prints the total and warns at 300 MB.
 - **The repo's history passes about 1 GB.** Check with `git count-objects -vH` (`size-pack`). GitHub recommends staying under 1 GB and blocks files over 100 MB.
 - **Vercel → Usage → Image Optimization** gets close to your plan's monthly allowance, or builds and deploys get noticeably slower.
 

@@ -30,7 +30,7 @@ Keystatic is the editor for those files, at `/keystatic`. The schema (what each 
 Before committing work done locally:
 
 ```sh
-npm run images          # ≤ 2560 px, quality 82, no GPS, upright
+npm run images          # photos ≤ 3200 px at quality 90 (UI images 2560 px, 82), no GPS, upright
 npm run check:content   # every entry reads, every image and reference exists
 ```
 

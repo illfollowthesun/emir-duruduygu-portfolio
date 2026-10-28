@@ -80,7 +80,7 @@ export const SKIN_REGISTRY = {
       bg: '#e4ebee',
       ink: '#2a2b2c',
       fill: '#8a5a3c',
-      ui: "var(--font-pixel, var(--curtain-quiet-ui)), 'Pixelify Sans', monospace",
+      ui: "var(--font-pixel), 'Pixelify Sans', monospace",
       display: "var(--font-serif, var(--curtain-quiet)), 'Cormorant Garamond', serif",
       weight: 400,
       style: 'italic',

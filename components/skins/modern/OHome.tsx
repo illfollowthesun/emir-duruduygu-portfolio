@@ -72,6 +72,7 @@ export default function OHome({ hero, heroIndex, photos, others, posts, projects
               <ContentImage
                 image={hero.image}
                 priority
+                quality={85}
                 className={s.img}
                 sizes="(max-width: 760px) 100vw, (max-width: 1440px) 70vw, 1002px"
               />

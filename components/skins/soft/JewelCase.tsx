@@ -39,6 +39,7 @@ export default function JewelCase({
   sizes,
   priority,
   eager,
+  quality,
   className,
 }: {
   release: Release
@@ -52,6 +53,8 @@ export default function JewelCase({
   priority?: boolean
   /** above the fold on an inner page: load eagerly without a preload */
   eager?: boolean
+  /** next/image quality: 85 for the home hero */
+  quality?: 75 | 85
   className?: string
 }) {
   const p = { ...RELEASES[release], ...info }
@@ -85,6 +88,7 @@ export default function JewelCase({
                 sizes={sizes}
                 priority={priority}
                 eager={eager}
+                quality={quality}
                 className={fit === 'contain' ? s.coverContain : s.coverImg}
               />
             ) : (

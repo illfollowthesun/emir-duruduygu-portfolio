@@ -70,7 +70,7 @@ export default config({
         title: address('Title', '/gallery/'),
         image: fields.image({
           label: 'Image',
-          description: 'Shown at its own ratio — never cropped or filtered. Up to 2560 px on the long edge (npm run images).',
+          description: 'Shown at its own ratio — never cropped or filtered. Up to 3200 px on the long edge at quality 90 (npm run images).',
           ...images('photos'),
         }),
         alt: fields.text({ label: 'Alt text', description: 'What the photo shows, for screen readers. The title is used if empty.' }),
