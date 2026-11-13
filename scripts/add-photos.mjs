@@ -29,6 +29,10 @@ const args = process.argv.slice(2)
 const dry = args.includes('--dry-run')
 const commit = args.includes('--commit')
 const inbox = args.includes('--inbox') ? args[args.indexOf('--inbox') + 1] : 'inbox/photos'
+if (!inbox || inbox.startsWith('--')) {
+  console.error('--inbox needs a folder path.')
+  process.exit(1)
+}
 const ENTRIES = 'content/photos'
 const IMAGES = 'public/content/photos'
 const KEEP_FORMAT = new Set(['.jpg', '.jpeg', '.webp', '.avif'])
@@ -38,6 +42,10 @@ const ext = (name) => extname(name).toLowerCase()
 const kb = (n) => `${Math.round(n / 1024)} KB`
 
 if (!existsSync(inbox)) {
+  if (dry) {
+    console.log(`No photos in ${inbox}/. Dry run: nothing written.`)
+    process.exit(0)
+  }
   mkdirSync(inbox, { recursive: true })
   console.log(`Created ${inbox}/ — drop photos there and run again.`)
   process.exit(0)
@@ -54,7 +62,8 @@ if (!photos.length) {
 }
 
 // addresses in use: entries and image folders (a Keystatic entry can exist before its image)
-const taken = new Set([...readdirSync(ENTRIES).map((f) => f.replace(/\.ya?ml$/, '')), ...readdirSync(IMAGES)])
+const list = (dir) => existsSync(dir) ? readdirSync(dir) : []
+const taken = new Set([...list(ENTRIES).map((f) => f.replace(/\.ya?ml$/, '')), ...list(IMAGES)])
 const written = []
 const added = []
 
@@ -79,6 +88,7 @@ for (const name of photos) {
     continue
   }
   mkdirSync(join(IMAGES, address), { recursive: true })
+  mkdirSync(ENTRIES, { recursive: true })
   writeFileSync(join(IMAGES, address, `image${format}`), data)
   writeFileSync(join(ENTRIES, `${address}.yaml`), yaml)
   mkdirSync(join(inbox, 'added'), { recursive: true })
