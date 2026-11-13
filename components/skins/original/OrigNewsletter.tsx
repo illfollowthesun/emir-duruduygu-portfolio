@@ -1,6 +1,6 @@
 'use client'
 
-// "Join the journey" — posts to /api/newsletter (a stub for now) and shows the reference's states.
+// "Join the journey" — posts to the Resend-backed /api/newsletter route.
 import { useFormPost } from '@/components/site/useFormPost'
 import s from './OrigHome.module.css'
 

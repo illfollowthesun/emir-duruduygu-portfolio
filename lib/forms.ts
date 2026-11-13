@@ -3,7 +3,7 @@
 // clear message — a form must never pretend a message went somewhere.
 import 'server-only'
 import { createHash } from 'node:crypto'
-import { NextResponse, type NextRequest } from 'next/server'
+import { NextResponse, type NextRequest } from 'next/server.js'
 import { SITE_EMAIL } from './content/links'
 
 const RESEND = 'https://api.resend.com'
@@ -52,18 +52,24 @@ export const resendKey = () => process.env.RESEND_API_KEY?.trim() || ''
 export const notConfigured = (error: string) => json({ ok: false, error }, 503)
 
 async function resend(path: string, body: unknown, idempotencyKey?: string) {
-  const res = await fetch(`${RESEND}${path}`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${resendKey()}`,
-      'Content-Type': 'application/json',
-      ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
-    },
-    body: JSON.stringify(body),
-    cache: 'no-store',
-  })
-  const payload = (await res.json().catch(() => ({}))) as { message?: string; name?: string }
-  return { ok: res.ok, status: res.status, message: `${payload.name ?? ''} ${payload.message ?? ''}`.trim() }
+  try {
+    const res = await fetch(`${RESEND}${path}`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${resendKey()}`,
+        'Content-Type': 'application/json',
+        ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
+      },
+      body: JSON.stringify(body),
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10_000),
+    })
+    const payload = (await res.json().catch(() => ({}))) as { message?: string; name?: string }
+    return { ok: res.ok, status: res.status, message: `${payload.name ?? ''} ${payload.message ?? ''}`.trim() }
+  } catch {
+    // DNS, connection failures and timeouts must use the routes' recoverable 502 state.
+    return { ok: false, status: 502, message: 'Email service unavailable.' }
+  }
 }
 
 /** The contact form → one plain-text email to CONTACT_TO, reply-to the visitor. */
