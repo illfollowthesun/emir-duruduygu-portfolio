@@ -4,7 +4,7 @@
 import Link from 'next/link'
 import ContentImage from '@/components/site/ContentImage'
 import { isPlaceholder } from '@/lib/routes/gallery'
-import { areasOf, type LabData } from '@/lib/routes/lab'
+import { areasOf, LAB_INTRO, type LabData } from '@/lib/routes/lab'
 import Window from './Window'
 import w from './Window.module.css'
 import s from './QLab.module.css'
@@ -24,8 +24,7 @@ export default function QLab({ projects }: LabData) {
         </div>
         <div>
           <p className={s.lede}>
-            <span className={s.deskOnly}>[Lab intro — placeholder. Small hardware and made-to-measure clothes.]</span>
-            <span className={s.mobOnly}>[Lab intro — placeholder]</span>
+            {LAB_INTRO}
           </p>
           <p className={`${s.aside} ${s.deskOnly}`}>➤ experiments, not products.</p>
         </div>

@@ -34,7 +34,8 @@ const nextConfig = {
     // WebP only: AVIF (which Next encodes at quality − 20) smooths film grain in flat areas — measured on
     // p02's sky, AVIF keeps ~55 % of the grain at any quality up to 80, WebP q85 ~88 %, for ~16 % more bytes
     formats: ['image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    // A 390px viewport otherwise downloads the 512px hero even at DPR 1.
+    deviceSizes: [390, 640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [96, 128, 256, 384, 512],
     qualities: [75, 85],
     minimumCacheTTL: 60 * 60 * 24 * 60,

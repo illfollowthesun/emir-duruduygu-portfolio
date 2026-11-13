@@ -39,9 +39,11 @@ export async function projectStaticParams() {
   return (await getProjects()).map((p) => ({ slug: p.slug }))
 }
 
+export const LAB_INTRO = 'Small electronic objects and made-to-measure clothes, designed in Istanbul.'
+
 export const labMetadata: Metadata = {
   title: 'Lab',
-  description: 'Small electronic objects and made-to-measure clothes, designed in Istanbul. Experiments, not products.',
+  description: `${LAB_INTRO} Experiments, not products.`,
   alternates: { canonical: '/lab' },
 }
 
