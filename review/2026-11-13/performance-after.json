@@ -1,0 +1,356 @@
+[
+  {
+    "skin": "quiet",
+    "width": 390,
+    "lcp": 1208,
+    "cls": 0,
+    "fontRequests": 7,
+    "fontBytes": 134212,
+    "imageRequests": 2,
+    "imageBytes": 29412,
+    "images": [
+      {
+        "width": 312,
+        "natural": 326,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp01%2FIMG_3849.webp%3Fv%3D74e5f61e5f&w=384&q=85"
+      },
+      {
+        "width": 312,
+        "natural": 326,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp02%2Fharbor.jpg%3Fv%3Dc26e094007&w=384&q=75"
+      }
+    ],
+    "fonts": [
+      {
+        "url": "http://localhost:3101/_next/static/media/26d4368bf94c0ec4-s.p.woff2",
+        "bytes": 40240
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/c86c8aaccf61c7f5-s.woff2",
+        "bytes": 3928
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/ff4bfb11aeec83f5-s.p.woff2",
+        "bytes": 23660
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/1ecca39927ee9e6f-s.p.woff2",
+        "bytes": 22896
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/cdec7fa3927eb560-s.woff2",
+        "bytes": 10016
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/bcd9e59b2c7405ff-s.woff2",
+        "bytes": 7604
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/2801417b65625cf5-s.woff2",
+        "bytes": 25868
+      }
+    ]
+  },
+  {
+    "skin": "quiet",
+    "width": 1440,
+    "lcp": 204,
+    "cls": 0.0004594472709833676,
+    "fontRequests": 7,
+    "fontBytes": 134212,
+    "imageRequests": 2,
+    "imageBytes": 46404,
+    "images": [
+      {
+        "width": 419,
+        "natural": 474,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp01%2FIMG_3849.webp%3Fv%3D74e5f61e5f&w=512&q=85"
+      },
+      {
+        "width": 419,
+        "natural": 474,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp02%2Fharbor.jpg%3Fv%3Dc26e094007&w=512&q=75"
+      }
+    ],
+    "fonts": [
+      {
+        "url": "http://localhost:3101/_next/static/media/26d4368bf94c0ec4-s.p.woff2",
+        "bytes": 40240
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/c86c8aaccf61c7f5-s.woff2",
+        "bytes": 3928
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/cdec7fa3927eb560-s.woff2",
+        "bytes": 10016
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/1ecca39927ee9e6f-s.p.woff2",
+        "bytes": 22896
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/ff4bfb11aeec83f5-s.p.woff2",
+        "bytes": 23660
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/bcd9e59b2c7405ff-s.woff2",
+        "bytes": 7604
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/2801417b65625cf5-s.woff2",
+        "bytes": 25868
+      }
+    ]
+  },
+  {
+    "skin": "soft",
+    "width": 390,
+    "lcp": 1008,
+    "cls": 0,
+    "fontRequests": 6,
+    "fontBytes": 132196,
+    "imageRequests": 3,
+    "imageBytes": 36158,
+    "images": [
+      {
+        "width": 232,
+        "natural": 239,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp01%2FIMG_3849.webp%3Fv%3D74e5f61e5f&w=256&q=85"
+      },
+      {
+        "width": 330,
+        "natural": 330,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp01%2FIMG_3849.webp%3Fv%3D74e5f61e5f&w=384&q=75"
+      },
+      {
+        "width": 330,
+        "natural": 330,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp02%2Fharbor.jpg%3Fv%3Dc26e094007&w=384&q=75"
+      }
+    ],
+    "fonts": [
+      {
+        "url": "http://localhost:3101/_next/static/media/54401ce67ab9cf77-s.woff2",
+        "bytes": 27188
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/fd7a631f4a8bc575-s.woff2",
+        "bytes": 26964
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/27ebfc4b759763cb-s.p.woff2",
+        "bytes": 20552
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/fafc0aa99c7b0477-s.woff2",
+        "bytes": 27080
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/7ea5a2c8d4baa255-s.woff2",
+        "bytes": 3916
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/f1d7e9efeeec4cd2-s.woff2",
+        "bytes": 26496
+      }
+    ]
+  },
+  {
+    "skin": "soft",
+    "width": 1440,
+    "lcp": 492,
+    "cls": 0.0005770628375771604,
+    "fontRequests": 6,
+    "fontBytes": 132196,
+    "imageRequests": 1,
+    "imageBytes": 53408,
+    "images": [
+      {
+        "width": 542,
+        "natural": 559,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp01%2FIMG_3849.webp%3Fv%3D74e5f61e5f&w=640&q=85"
+      }
+    ],
+    "fonts": [
+      {
+        "url": "http://localhost:3101/_next/static/media/54401ce67ab9cf77-s.woff2",
+        "bytes": 27188
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/27ebfc4b759763cb-s.p.woff2",
+        "bytes": 20552
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/fd7a631f4a8bc575-s.woff2",
+        "bytes": 26964
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/fafc0aa99c7b0477-s.woff2",
+        "bytes": 27080
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/7ea5a2c8d4baa255-s.woff2",
+        "bytes": 3916
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/f1d7e9efeeec4cd2-s.woff2",
+        "bytes": 26496
+      }
+    ]
+  },
+  {
+    "skin": "modern",
+    "width": 390,
+    "lcp": 272,
+    "cls": 0,
+    "fontRequests": 2,
+    "fontBytes": 67612,
+    "imageRequests": 2,
+    "imageBytes": 30220,
+    "images": [
+      {
+        "width": 390,
+        "natural": 390,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp01%2FIMG_3849.webp%3Fv%3D74e5f61e5f&w=390&q=85"
+      },
+      {
+        "width": 354,
+        "natural": 354,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp02%2Fharbor.jpg%3Fv%3Dc26e094007&w=384&q=75"
+      }
+    ],
+    "fonts": [
+      {
+        "url": "http://localhost:3101/_next/static/media/1a4aa50920b5315c-s.p.woff2",
+        "bytes": 34940
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/23d669af23d19c95-s.woff2",
+        "bytes": 32672
+      }
+    ]
+  },
+  {
+    "skin": "modern",
+    "width": 1440,
+    "lcp": 212,
+    "cls": 0.04506140171883038,
+    "fontRequests": 2,
+    "fontBytes": 67612,
+    "imageRequests": 2,
+    "imageBytes": 104402,
+    "images": [
+      {
+        "width": 1002,
+        "natural": 896,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp01%2FIMG_3849.webp%3Fv%3D74e5f61e5f&w=1080&q=85"
+      },
+      {
+        "width": 546,
+        "natural": 547,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp02%2Fharbor.jpg%3Fv%3Dc26e094007&w=640&q=75"
+      }
+    ],
+    "fonts": [
+      {
+        "url": "http://localhost:3101/_next/static/media/1a4aa50920b5315c-s.p.woff2",
+        "bytes": 34940
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/23d669af23d19c95-s.woff2",
+        "bytes": 32672
+      }
+    ]
+  },
+  {
+    "skin": "original",
+    "width": 390,
+    "lcp": 196,
+    "cls": 0,
+    "fontRequests": 4,
+    "fontBytes": 123604,
+    "imageRequests": 3,
+    "imageBytes": 48442,
+    "images": [
+      {
+        "width": 390,
+        "natural": 390,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp01%2FIMG_3849.webp%3Fv%3D74e5f61e5f&w=390&q=85"
+      },
+      {
+        "width": 360,
+        "natural": 359,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp01%2FIMG_3849.webp%3Fv%3D74e5f61e5f&w=384&q=75"
+      },
+      {
+        "width": 360,
+        "natural": 359,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp02%2Fharbor.jpg%3Fv%3Dc26e094007&w=384&q=75"
+      }
+    ],
+    "fonts": [
+      {
+        "url": "http://localhost:3101/_next/static/media/e4af272ccee01ff0-s.p.woff2",
+        "bytes": 48432
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/5c1dcbfbff27328a-s.p.woff2",
+        "bytes": 21880
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/2709857960ef4384-s.p.woff2",
+        "bytes": 21952
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/558ca1a6aa3cb55e.p.woff2",
+        "bytes": 31340
+      }
+    ]
+  },
+  {
+    "skin": "original",
+    "width": 1440,
+    "lcp": 148,
+    "cls": 0.00033812431680812756,
+    "fontRequests": 4,
+    "fontBytes": 123604,
+    "imageRequests": 3,
+    "imageBytes": 113322,
+    "images": [
+      {
+        "width": 672,
+        "natural": 720,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp01%2FIMG_3849.webp%3Fv%3D74e5f61e5f&w=750&q=85"
+      },
+      {
+        "width": 630,
+        "natural": 629,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp01%2FIMG_3849.webp%3Fv%3D74e5f61e5f&w=640&q=75"
+      },
+      {
+        "width": 630,
+        "natural": 629,
+        "src": "http://localhost:3101/_next/image?url=%2Fcontent%2Fphotos%2Fp02%2Fharbor.jpg%3Fv%3Dc26e094007&w=640&q=75"
+      }
+    ],
+    "fonts": [
+      {
+        "url": "http://localhost:3101/_next/static/media/e4af272ccee01ff0-s.p.woff2",
+        "bytes": 48432
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/5c1dcbfbff27328a-s.p.woff2",
+        "bytes": 21880
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/2709857960ef4384-s.p.woff2",
+        "bytes": 21952
+      },
+      {
+        "url": "http://localhost:3101/_next/static/media/558ca1a6aa3cb55e.p.woff2",
+        "bytes": 31340
+      }
+    ]
+  }
+]

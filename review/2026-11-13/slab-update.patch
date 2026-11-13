@@ -1,0 +1,31 @@
+diff --git a/content/projects/slab-100.md b/content/projects/slab-100.md
+index bbff449..208dcfb 100644
+--- a/content/projects/slab-100.md
++++ b/content/projects/slab-100.md
+@@ -21,6 +21,12 @@ stages:
+     state: next
+ photos: []
+ log:
++  - date: 2026-11-10
++    title: Four layers for the main board
++    text: >-
++      The main board is moving to four layers for the audio prototype; the
++      other boards stay at two. An I²S port and a protected expansion rail
++      leave room for hardware additions.
+   - date: 2026-10-20
+     title: Back on the bench
+     text: >-
+@@ -34,10 +40,11 @@ log:
+       USB back-feeding the battery. The switch became a MOSFET load switch and
+       the back-feed path got a Schottky diode.
+   - date: 2026-09-24
+-    title: Staying at two layers
++    title: Two layers at the time
+     text: >-
+       A four-layer board was considered and turned down on cost. The audio
+-      converters got their own ferrite-isolated supply instead.
++      converters got their own ferrite-isolated supply instead. The main-board
++      decision changed on 10 November; the other boards remain two-layer.
+   - date: 2026-07-09
+     title: Rules before code
+     text: >-
