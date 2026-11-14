@@ -142,6 +142,8 @@ export interface Project {
   photos: Figure[]
   /** newest first */
   log: LogEntry[]
+  /** settings: empty_sections — how the image placeholders are labelled (lib/content/util phText) */
+  empty?: EmptySections
 }
 
 export interface LabNote extends LogEntry {
@@ -175,6 +177,29 @@ export interface About {
   listening: string
 }
 
+/** One DJ mix (content/mixes): played through Mixcloud's widget, loaded only on request. */
+export interface Mix {
+  slug: string
+  title: string
+  /** the mix page on Mixcloud */
+  url: string
+  /** "/<user>/<mix>/" — what Mixcloud's widget takes as its feed */
+  feed: string
+  /** ISO date or null */
+  date: string | null
+  note: string
+  tracklist: { time: string; artist: string; title: string }[]
+}
+
+/**
+ * What template entries do on the site (settings: empty_sections). Template journal entries
+ * ([bracketed] title) and moodboard references without an image, and project images not added yet:
+ *   placeholder  the striped placeholders, as designed (the default)
+ *   hide         left out; a project keeps its frame, without the placeholder label
+ *   soon         left out, with a "coming soon" note where they would be
+ */
+export type EmptySections = 'placeholder' | 'hide' | 'soon'
+
 export interface SiteLink {
   label: 'Instagram' | 'LinkedIn' | 'GitHub' | 'RSS'
   href: string
@@ -185,6 +210,7 @@ export interface Settings {
   homePhoto: Partial<Record<Skin, string | null>>
   email: string
   links: SiteLink[]
+  emptySections: EmptySections
 }
 
 export interface ContentAdapter {
@@ -195,4 +221,6 @@ export interface ContentAdapter {
   projects(): Promise<Project[]>
   about(): Promise<About>
   settings(): Promise<Settings>
+  /** DJ mixes; an adapter without them (Directus for now) has none */
+  mixes?(): Promise<Mix[]>
 }

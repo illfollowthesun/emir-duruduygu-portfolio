@@ -106,6 +106,6 @@ export const mockAdapter: ContentAdapter = {
     }
   },
   async settings(): Promise<Settings> {
-    return { homePhoto: { ...data.settings.homePhoto }, email: data.settings.email, links: SITE_LINKS }
+    return { homePhoto: { ...data.settings.homePhoto }, email: data.settings.email, links: SITE_LINKS, emptySections: 'placeholder' }
   },
 }

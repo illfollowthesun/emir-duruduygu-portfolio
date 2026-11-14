@@ -13,8 +13,8 @@ import keystaticConfig from '../../../keystatic.config'
 import { SKINS } from '../../skins'
 import { SITE_EMAIL, SITE_LINKS } from '../links'
 import { parseMarkdown, readMinutes, type FigureResolver } from '../markdown'
-import type { About, ContentAdapter, Figure, Img, Mood, Photo, Post, Project, Settings, StageState } from '../types'
-import { displayDate, isoDate, logDate, ratio, toSeconds } from '../util'
+import type { About, ContentAdapter, EmptySections, Figure, Img, Mix, Mood, Photo, Post, Project, Settings, StageState } from '../types'
+import { displayDate, isoDate, logDate, mixcloudFeed, ratio, toSeconds } from '../util'
 
 const reader = () => createReader(process.cwd(), keystaticConfig)
 type Reader = ReturnType<typeof reader>
@@ -274,6 +274,28 @@ async function readProjects(r: Reader, gallery: Photo[]): Promise<Project[]> {
   return rows.sort(byOrderThenDate).map((row) => row.project)
 }
 
+async function readMixes(r: Reader): Promise<Mix[]> {
+  const list = await entries('mixes', () => r.collections.mixes.list(), (slug) => r.collections.mixes.read(slug))
+  const rows = list.flatMap(({ slug, entry: m }) => {
+    const feed = mixcloudFeed(m.url)
+    if (!feed) {
+      console.error(`[content] files: content/mixes/${slug} has no valid Mixcloud link — not shown`)
+      return []
+    }
+    const mix: Mix = {
+      slug,
+      title: m.title || slug,
+      url: m.url!,
+      feed,
+      date: isoDate(m.date),
+      note: m.note,
+      tracklist: m.tracklist.filter((t) => t.artist || t.title).map((t) => ({ time: t.time, artist: t.artist, title: t.title })),
+    }
+    return [{ order: m.order, date: mix.date, slug, mix }]
+  })
+  return rows.sort(byOrderThenDate).map((row) => row.mix)
+}
+
 // ── singletons ────────────────────────────────────────────────────────────────
 
 async function readAbout(r: Reader, gallery: Photo[]): Promise<About> {
@@ -299,6 +321,7 @@ async function readSettings(r: Reader): Promise<Settings> {
     homePhoto: Object.fromEntries(SKINS.map((k) => [k, s?.[`home_photo_${k}`] ?? null])),
     email: s?.email || SITE_EMAIL,
     links: SITE_LINKS,
+    emptySections: (['hide', 'soon'] as const).find((v) => v === s?.empty_sections) ?? ('placeholder' satisfies EmptySections),
   }
 }
 
@@ -318,4 +341,5 @@ export const filesAdapter: ContentAdapter = {
     return readAbout(r, await readPhotos(r))
   },
   settings: () => readSettings(reader()),
+  mixes: () => readMixes(reader()),
 }

@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "fake-test-mix",
+    "title": "[FAKE] Test mix — fixture, never published",
+    "url": "https://www.mixcloud.com/FAKE-TEST-USER/fake-test-mix/",
+    "date": "2000-01-01",
+    "note": "[FAKE] Layout fixture for MIXES_FIXTURE review builds. Not a real mix; the link does not exist.",
+    "tracklist": [
+      { "time": "00:00", "artist": "[FAKE] Artist A", "title": "[FAKE] Track one" },
+      { "time": "04:30", "artist": "[FAKE] Artist B", "title": "[FAKE] A longer track title to test wrapping on a 390 px screen" },
+      { "time": "", "artist": "[FAKE] Artist C", "title": "[FAKE] Track without a time" }
+    ]
+  }
+]

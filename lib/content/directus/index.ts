@@ -304,6 +304,7 @@ async function settings(): Promise<Settings> {
     homePhoto: Object.fromEntries(SKINS.map((k) => [k, pick(s?.[`home_photo_${k}`])])),
     email: str(s?.email, SITE_EMAIL),
     links: SITE_LINKS,
+    emptySections: 'placeholder',
   }
 }
 

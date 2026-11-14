@@ -1,11 +1,13 @@
 // Data, static params and metadata for /gallery and /gallery/[id] in every skin.
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getMood, getPhoto, getPhotos } from '@/lib/content'
+import { getEmptySections, getMood, getPhoto, getPhotos } from '@/lib/content'
 
 export async function getGalleryData() {
-  const [photos, mood] = await Promise.all([getPhotos(), getMood()])
-  return { photos, mood }
+  const [photos, mood, empty] = await Promise.all([getPhotos(), getMood(), getEmptySections()])
+  // no references (all still templates, settings: empty_sections): leave the tab out, or say it's coming
+  const tabs = { mood: mood.length > 0 || empty !== 'hide', soon: mood.length === 0 && empty === 'soon' }
+  return { photos, mood, tabs }
 }
 
 export type GalleryData = Awaited<ReturnType<typeof getGalleryData>>

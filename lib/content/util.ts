@@ -49,3 +49,35 @@ export function isoDate(value: string | null | undefined): string | null {
   const dmy = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(value)
   return dmy ? `${dmy[3]}-${dmy[2]}-${dmy[1]}` : null
 }
+
+/**
+ * A Mixcloud mix page → the widget's feed path ("/<user>/<mix>/"); anything else → null.
+ * https://www.mixcloud.com/user/mix/ (also m. and no www, with or without the last slash).
+ */
+export function mixcloudFeed(url: string | null | undefined): string | null {
+  let u: URL
+  try {
+    u = new URL(url ?? '')
+  } catch {
+    return null
+  }
+  if (u.protocol !== 'https:' || !/^(www\.|m\.)?mixcloud\.com$/.test(u.hostname)) return null
+  const parts = u.pathname.split('/').filter(Boolean)
+  if (parts.length !== 2 || parts.some((p) => !/^[\w.%-]+$/.test(p))) return null
+  return `/${parts[0]}/${parts[1]}/`
+}
+
+/** The widget URL for a feed: light theme, no cover art (the page around it is the frame). */
+export const mixcloudWidget = (feed: string) =>
+  `https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=${encodeURIComponent(feed)}`
+
+/** Template copy: a whole [bracketed] value. */
+export const isTemplate = (text: string | null | undefined) => /^\s*\[[^]*\]\s*$/.test(text ?? '')
+
+/**
+ * A placeholder's label under settings: empty_sections — the designed [placeholder] copy, nothing
+ * (hide: the frame stays, unlabelled, so layouts don't shift), or a "coming soon" note.
+ */
+export function phText(mode: 'placeholder' | 'hide' | 'soon' | undefined, text: string, soon = 'Photo coming soon') {
+  return !mode || mode === 'placeholder' ? text : mode === 'soon' ? soon : ''
+}

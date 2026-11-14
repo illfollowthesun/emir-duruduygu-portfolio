@@ -4,12 +4,14 @@
 //   directus a Directus instance (SCHEMA.md), optional for later
 // Pages and components import from here only — never from an adapter.
 import 'server-only'
+import { readFile } from 'node:fs/promises'
 import { cache } from 'react'
 import { directusAdapter } from './directus'
 import { filesAdapter } from './files'
 import { SITE_EMAIL, SITE_LINKS } from './links'
 import { mockAdapter } from './mock'
-import type { About, ContentAdapter, LabNote, Mood, Photo, Post, Project, Settings, Skin } from './types'
+import type { About, ContentAdapter, EmptySections, LabNote, Mix, Mood, Photo, Post, Project, Settings, Skin } from './types'
+import { isTemplate, mixcloudFeed } from './util'
 
 export type * from './types'
 
@@ -37,10 +39,49 @@ async function safely<T>(label: string, run: () => Promise<T>, fallback: T): Pro
   }
 }
 
+/**
+ * settings: empty_sections — whether template journal/moodboard entries are shown (see EmptySections).
+ * EMPTY_SECTIONS=hide|soon overrides it for a review build (like CONTENT_EMPTY; never set it in production).
+ */
+export const getEmptySections = cache(async (): Promise<EmptySections> => {
+  const review = process.env.EMPTY_SECTIONS
+  if (review === 'hide' || review === 'soon' || review === 'placeholder') return review
+  return (await getSettings()).emptySections
+})
+
 export const getPhotos = cache((): Promise<Photo[]> => safely('photos', () => adapter().photos(), []))
-export const getMood = cache((): Promise<Mood[]> => safely('mood', () => adapter().mood(), []))
-export const getPosts = cache((): Promise<Post[]> => (emptied('posts') ? Promise.resolve([]) : safely('posts', () => adapter().posts(), [])))
-export const getProjects = cache((): Promise<Project[]> => safely('projects', () => adapter().projects(), []))
+export const getMood = cache(async (): Promise<Mood[]> => {
+  const mood = await safely('mood', () => adapter().mood(), [])
+  return (await getEmptySections()) === 'placeholder' ? mood : mood.filter((m) => m.image)
+})
+export const getPosts = cache(async (): Promise<Post[]> => {
+  if (emptied('posts')) return []
+  const posts = await safely('posts', () => adapter().posts(), [])
+  return (await getEmptySections()) === 'placeholder' ? posts : posts.filter((p) => !isTemplate(p.title))
+})
+
+/**
+ * DJ mixes; About shows the section only when there is one. MIXES_FIXTURE=<json file> replaces
+ * them with a test fixture (tests/fixtures/mixes.fake.json) for local review — never in production.
+ */
+export const getMixes = cache(async (): Promise<Mix[]> => {
+  const fixture = process.env.MIXES_FIXTURE
+  if (fixture && process.env.VERCEL_ENV !== 'production') {
+    return safely('mixes fixture', async () => {
+      const rows = JSON.parse(await readFile(fixture, 'utf8')) as Omit<Mix, 'feed'>[]
+      return rows.flatMap((m) => {
+        const feed = mixcloudFeed(m.url)
+        return feed ? [{ ...m, feed }] : []
+      })
+    }, [])
+  }
+  const a = adapter()
+  return a.mixes ? safely('mixes', () => a.mixes!(), []) : []
+})
+export const getProjects = cache(async (): Promise<Project[]> => {
+  const [projects, empty] = await Promise.all([safely('projects', () => adapter().projects(), []), getEmptySections()])
+  return projects.map((p) => ({ ...p, empty }))
+})
 
 /** What About shows when the CMS has nothing yet (or can't be reached). */
 const ABOUT_FALLBACK: About = {
@@ -63,6 +104,7 @@ export const getSettings = cache(
       homePhoto: {},
       email: SITE_EMAIL,
       links: SITE_LINKS,
+      emptySections: 'placeholder',
     }),
 )
 

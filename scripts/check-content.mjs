@@ -3,7 +3,7 @@
 //   npm run check:content                exit 1 on any problem
 //   npm run check:content -- --parity    also compare every getter with lib/content/mock
 //                                        (identical right after the migration from the mock data)
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const problems = []
@@ -11,18 +11,19 @@ const logged = console.error
 console.error = (...args) => problems.push(args.map(String).join(' ')) // the adapter logs what it skips
 
 const { filesAdapter } = await import('../lib/content/files/index.ts')
-const [photos, mood, posts, projects, about, settings] = await Promise.all([
+const [photos, mood, posts, projects, about, settings, mixes] = await Promise.all([
   filesAdapter.photos(),
   filesAdapter.mood(),
   filesAdapter.posts(),
   filesAdapter.projects(),
   filesAdapter.about(),
   filesAdapter.settings(),
+  filesAdapter.mixes(), // a mix without a valid Mixcloud link is logged (and left off the site)
 ])
 console.error = logged
 
 // every file became an entry
-const files = (dir, ext) => readdirSync(join('content', dir)).filter((f) => f.endsWith(ext))
+const files = (dir, ext) => (existsSync(join('content', dir)) ? readdirSync(join('content', dir)).filter((f) => f.endsWith(ext)) : [])
 for (const [dir, ext, list] of [
   ['photos', '.yaml', photos],
   ['mood', '.yaml', mood],
@@ -52,7 +53,7 @@ for (const [skin, id] of Object.entries(settings.homePhoto)) {
 const real = photos.filter((p) => p.image).length
 console.log(
   `photos ${photos.length} (${real} with an image) · mood ${mood.length} · posts ${posts.length} · projects ${projects.length} · ` +
-    `milestones ${about.milestones.length}`,
+    `milestones ${about.milestones.length} · mixes ${mixes.length}`,
 )
 
 if (process.argv.includes('--parity')) {

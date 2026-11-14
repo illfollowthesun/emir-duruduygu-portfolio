@@ -3,6 +3,7 @@
 //
 //   content/photos/<address>.yaml        content/posts/<address>.md (frontmatter + text)
 //   content/mood/<address>.yaml          content/projects/<address>.md (frontmatter + about)
+//   content/mixes/<address>.yaml         DJ mixes (Mixcloud) — About shows the section only when one exists
 //   content/about.yaml  content/milestones.yaml  content/settings.yaml
 //
 // Images are stored per entry: public/content/<collection>/<address>/<file>.
@@ -55,7 +56,7 @@ export default config({
   ui: {
     brand: { name: 'duruduygu.com' },
     navigation: {
-      Content: ['photos', 'posts', 'projects', 'mood'],
+      Content: ['photos', 'posts', 'projects', 'mood', 'mixes'],
       Pages: ['about', 'milestones', 'settings'],
     },
   },
@@ -109,6 +110,33 @@ export default config({
         source: fields.text({ label: 'Source', description: 'Credit or URL.' }),
         order,
         placeholder_ratio: placeholderRatio(),
+      },
+    }),
+
+    mixes: collection({
+      label: 'DJ mixes',
+      path: 'content/mixes/*',
+      slugField: 'title',
+      format: 'yaml',
+      columns: ['title', 'date'],
+      schema: {
+        title: fields.slug({ name: { label: 'Title', validation: { isRequired: true } }, slug: { label: 'File name' } }),
+        url: fields.url({
+          label: 'Mixcloud link',
+          description: 'The mix page, e.g. https://www.mixcloud.com/<user>/<mix>/. Without a valid Mixcloud link the mix is not shown.',
+          validation: { isRequired: true },
+        }),
+        date: fields.date({ label: 'Date', description: 'When it was recorded or published. Optional.' }),
+        note: fields.text({ label: 'Note', multiline: true, description: 'Optional: where it was played, the mood.' }),
+        tracklist: fields.array(
+          fields.object({
+            time: fields.text({ label: 'Time', description: 'Optional, e.g. 12:30.' }),
+            artist: fields.text({ label: 'Artist' }),
+            title: fields.text({ label: 'Track' }),
+          }),
+          { label: 'Tracklist', itemLabel: (props) => [props.fields.artist.value, props.fields.title.value].filter(Boolean).join(' — ') || 'Track' },
+        ),
+        order,
       },
     }),
 
@@ -308,6 +336,17 @@ export default config({
           ]),
         ),
         email: fields.text({ label: 'Email', defaultValue: 'emir@duruduygu.com' }),
+        empty_sections: fields.select({
+          label: 'Empty sections',
+          description:
+            'Journal entries and moodboard references that are still templates, and project images not added yet. Placeholders: the striped placeholders (as now). Hide: leave them out. Coming soon: leave them out and say "coming soon".',
+          options: [
+            { label: 'Placeholders', value: 'placeholder' },
+            { label: 'Hide', value: 'hide' },
+            { label: 'Coming soon', value: 'soon' },
+          ],
+          defaultValue: 'placeholder',
+        }),
       },
     }),
   },
