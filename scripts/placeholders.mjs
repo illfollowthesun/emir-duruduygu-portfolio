@@ -36,6 +36,7 @@ for (const file of walk('content')) {
   const has = (key) => new RegExp(`^${key}:`, 'm').test(frontmatter)
   if (/^content\/(photos|posts)\//.test(rel) && !has('date')) hits.push('— date not set')
   if (/^content\/(photos|mood)\//.test(rel) && !has('image')) hits.push('— no image yet (striped placeholder)')
+  if (rel.startsWith('content/photos/') && !has('camera')) hits.push('— camera not set')
   if (rel.startsWith('content/projects/') && !has('image')) hits.push('— no project image yet (striped placeholder)')
 
   // design log: one "  - " per entry; count the entries without a date line

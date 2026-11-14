@@ -53,3 +53,54 @@ export function entryYaml({ image, date, camera, file }) {
     .join('\n')
     .concat('\n')
 }
+
+// ── npm run photos (scripts/photos.mjs): the p01/p02 layout ─────────────────────────────────────────
+
+/** Gallery addresses are p01, p02 … (two digits, more when needed). */
+export const SLOT = /^p(\d{2,})$/
+
+/**
+ * Where the next photo goes. `entries`: { slug, hasImage, file } for every content/photos entry.
+ * Template slots (an entry with no image yet, e.g. p03–p09) are filled first, in order, unless
+ * `append`; then the number after the highest pNN. `used` holds slots already given out in this run.
+ */
+export function nextSlot(entries, { append = false, used = new Set() } = {}) {
+  const slots = entries.filter((e) => SLOT.test(e.slug)).sort((a, b) => num(a.slug) - num(b.slug))
+  if (!append) {
+    const free = slots.find((e) => !e.hasImage && !used.has(e.slug))
+    if (free) return { slug: free.slug, template: true }
+  }
+  const top = Math.max(0, ...slots.map((e) => num(e.slug)), ...[...used].filter((s) => SLOT.test(s)).map(num))
+  return { slug: `p${String(top + 1).padStart(2, '0')}`, template: false }
+}
+const num = (slug) => Number(SLOT.exec(slug)[1])
+
+/** "Galata Kulesi_01.JPG" → "Galata-Kulesi_01" — a URL-safe file name that still reads like the original (p01: IMG_3849). */
+export function safeFileName(fileName) {
+  const base = fileName
+    .replace(/\.[^.]+$/, '')
+    .replace(/[çğıöşüâîûÇĞİÖŞÜÂÎÛ]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u', Ç: 'C', Ğ: 'G', İ: 'I', Ö: 'O', Ş: 'S', Ü: 'U', Â: 'A', Î: 'I', Û: 'U' })[c])
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^A-Za-z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  return base || 'photo'
+}
+
+/**
+ * A draft entry: title and place stay the marked [placeholders] (npm run placeholders lists them,
+ * the site shows the same brackets); date and camera only when the EXIF has them — never guessed.
+ */
+export function draftYaml({ image, date, camera, file }) {
+  return [
+    `title: ${q('[Photo title]')}`,
+    `image: ${image}`,
+    `place: ${q('[Place]')}`,
+    date && `date: ${date}`,
+    camera && `camera: ${q(camera)}`,
+    `file: ${q(file)}`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+    .concat('\n')
+}
