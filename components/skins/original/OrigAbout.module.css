@@ -407,8 +407,17 @@
   }
 }
 
+/* DJ mixes (components/site/Mixes): spacing only */
+.mixes {
+  margin: 120px var(--side) 0;
+}
+
 /* ── mobile — OrigAbout at 390 ─────────────────────────── */
 @media (max-width: 760px) {
+  .mixes {
+    margin: 56px 20px 0;
+  }
+
   .deskOnly,
   .deskOnlyBlock {
     display: none !important;

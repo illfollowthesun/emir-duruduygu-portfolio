@@ -22,7 +22,7 @@ export default function OHome({ hero, heroIndex, photos, others, posts, projects
     `Gallery · ${photos.length} frames`,
     posts[0] ? `Journal · ${clip(posts[0].title)}` : null,
     lab ? `Lab · ${lab.name}: ${lab.status}` : null,
-    `Moodboard · ${moodCount} references`,
+    moodCount > 0 ? `Moodboard · ${moodCount} references` : null,
   ].filter(Boolean) as string[]
   const frames = others.slice(0, 3)
   const indexOf = (p: Photo) => photos.findIndex((x) => x.id === p.id)

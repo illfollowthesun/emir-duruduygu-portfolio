@@ -3,9 +3,10 @@
 // notes.log (design log) and about.txt; a "next project" bar.
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
+import { phText } from '@/lib/content/util'
 import ContentImage from '@/components/site/ContentImage'
 import Prose from '@/components/site/Prose'
-import type { Figure, Img } from '@/lib/content/types'
+import type { Figure, Img, EmptySections } from '@/lib/content/types'
 import { isPlaceholder } from '@/lib/routes/gallery'
 import type { ProjectData } from '@/lib/routes/lab'
 import Window from './Window'
@@ -24,6 +25,7 @@ function ProjectPrint({
   sizes,
   eager,
   className,
+  empty,
 }: {
   image: Img | null
   w: number
@@ -34,6 +36,8 @@ function ProjectPrint({
   /** left offset of a strip of tape */
   tape?: string
   sizes: string
+  /** settings: empty_sections — the placeholder's label */
+  empty?: EmptySections
   eager?: boolean
   className?: string
 }) {
@@ -45,7 +49,7 @@ function ProjectPrint({
           <ContentImage image={image} className={s.img} sizes={sizes} eager={eager} />
         ) : (
           <div className={s.ph} style={{ aspectRatio: `${w} / ${h}` }}>
-            {ratio} · placeholder
+            {phText(empty, `${ratio} · placeholder`)}
           </div>
         )}
         <figcaption className={s.cap}>
@@ -75,6 +79,7 @@ export default function QProject({ item: p, index, next, total }: ProjectData) {
       h={f.h}
       ratio={f.ratio}
       caption={f.caption}
+      empty={p.empty}
       tilt={i % 2 ? 0.8 : -0.5}
       sizes="(max-width: 760px) calc(100vw - 80px), 340px"
       // placeholder prints are part of the desktop composition only
@@ -143,7 +148,8 @@ export default function QProject({ item: p, index, next, total }: ProjectData) {
                 w={ph.w}
                 h={ph.h}
                 ratio={phRatio}
-                caption="[Project photo — placeholder]"
+                caption={phText(p.empty, '[Project photo — placeholder]', '')}
+                empty={p.empty}
                 tilt={-0.6}
                 tape="30px"
                 sizes="1px"

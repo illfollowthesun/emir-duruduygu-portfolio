@@ -1,0 +1,7 @@
+/* "Moodboard coming soon." (settings: empty_sections = soon) — the skin's muted ink, its own type */
+.soon {
+  margin: 0;
+  padding: 56px 0;
+  color: var(--mut);
+  font-size: 0.9375rem;
+}

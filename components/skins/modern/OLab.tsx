@@ -2,6 +2,7 @@
 // (red number, kind, 4:5 surface with the image contained — never cropped, 44px name, one-liner,
 // red status + "View project →"); "01 Lab notes", the latest design-log entries across projects.
 import Link from 'next/link'
+import { phText } from '@/lib/content/util'
 import ContentImage from '@/components/site/ContentImage'
 import { areasOf, type LabData } from '@/lib/routes/lab'
 import s from './OLab.module.css'
@@ -50,7 +51,7 @@ export default function OLab({ projects, notes }: LabData) {
                   <ContentImage image={p.img} alt={p.name} className={s.surfaceImg} sizes={surfaceSizes(p.img.w, p.img.h)} eager />
                 ) : (
                   <span className={s.ph}>
-                    <span className={s.deskOnly}>[Project photo — placeholder]</span>
+                    <span className={s.deskOnly}>{phText(p.empty, '[Project photo — placeholder]')}</span>
                   </span>
                 )}
               </span>

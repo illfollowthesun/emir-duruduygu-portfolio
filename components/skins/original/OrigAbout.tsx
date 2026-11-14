@@ -2,6 +2,7 @@
 // ratio; Interests & Focus cards; four stats; Recent Milestones; Contact (#contact — the nav's
 // "05 Contact" lands here) with the details and the form.
 import Link from 'next/link'
+import Mixes from '@/components/site/Mixes'
 import ContentImage from '@/components/site/ContentImage'
 import Inlines from '@/components/site/Inlines'
 import { ratio } from '@/lib/content/util'
@@ -55,7 +56,7 @@ const STATS: [string, string][] = [
   ['1', 'CURIOSITY'],
 ]
 
-export default function OrigAbout({ about: a, email, links }: AboutData) {
+export default function OrigAbout({ about: a, email, links, mixes }: AboutData) {
   const social = links.filter((l) => l.href.startsWith('http'))
   return (
     <div>
@@ -151,6 +152,8 @@ export default function OrigAbout({ about: a, email, links }: AboutData) {
           </ol>
         </section>
       )}
+
+      <Mixes mixes={mixes} className={s.mixes} />
 
       <section id="contact" className={s.contact} aria-labelledby="contact-title">
         <div>

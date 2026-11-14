@@ -320,8 +320,17 @@
   }
 }
 
+/* DJ mixes (components/site/Mixes): spacing only */
+.mixes {
+  margin-top: 56px;
+}
+
 /* ── mobile — QAbout at 390 ────────────────────────────── */
 @media (max-width: 760px) {
+  .mixes {
+    margin-top: 40px;
+  }
+
   .page .deskOnly {
     display: none !important;
   }

@@ -1,0 +1,130 @@
+/* Skin-neutral: every value falls back across the skins' token names (styles/skins/*.css). */
+.mixes {
+  --mx-line: var(--line, var(--rule, currentColor));
+  --mx-acc: var(--acc, var(--aqua, currentColor));
+  color: var(--ink);
+  border-top: 1px solid var(--mx-line);
+  padding-top: 14px;
+}
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.count {
+  color: var(--mut);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.list {
+  display: grid;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mix {
+  min-width: 0;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.date,
+.time,
+.via {
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+.date {
+  font-size: 0.8125rem;
+}
+.note {
+  margin: 6px 0 0;
+  max-width: 62ch;
+  color: var(--mut);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 12px;
+}
+.play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.play:hover {
+  border-color: var(--mx-acc);
+  color: var(--mx-acc);
+}
+.play:focus-visible,
+.out:focus-visible,
+.tracks summary:focus-visible {
+  outline: 2px solid var(--focus, currentColor);
+  outline-offset: 2px;
+}
+.via {
+  font-size: 0.75rem;
+}
+.frame {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: 120px;
+  border: 0;
+}
+.out {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+.tracks {
+  margin-top: 12px;
+  font-size: 0.875rem;
+}
+.tracks summary {
+  padding: 12px 0;
+  cursor: pointer;
+  color: var(--mut);
+}
+.tracks ol {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tracks li {
+  display: grid;
+  grid-template-columns: 3.5em minmax(0, 1fr);
+  gap: 12px;
+  overflow-wrap: anywhere;
+}

@@ -2,6 +2,7 @@
 // name + one-liner, kind, status chip, year). Mobile: one small window per project with an
 // "open project" button. One DOM for both, so every preview image is requested once.
 import Link from 'next/link'
+import { phText } from '@/lib/content/util'
 import ContentImage from '@/components/site/ContentImage'
 import { isPlaceholder } from '@/lib/routes/gallery'
 import { areasOf, LAB_INTRO, type LabData } from '@/lib/routes/lab'
@@ -77,7 +78,7 @@ export default function QLab({ projects }: LabData) {
                       <ContentImage image={p.img} alt={p.name} className={s.img} sizes="(max-width: 760px) 134px, 104px" />
                     ) : (
                       <span className={s.ph} style={{ aspectRatio: `${p.ph?.w ?? 4} / ${p.ph?.h ?? 5}` }}>
-                        {p.name} · photo placeholder
+                        {phText(p.empty, `${p.name} · photo placeholder`)}
                       </span>
                     )}
                   </span>

@@ -282,8 +282,17 @@
   }
 }
 
+/* DJ mixes (components/site/Mixes): spacing only */
+.mixes {
+  margin: 80px var(--side) 0;
+}
+
 /* ── mobile — OAbout at 390 ────────────────────────────── */
 @media (max-width: 760px) {
+  .mixes {
+    margin: 40px 18px 0;
+  }
+
   .deskOnly,
   .deskOnlyFlex {
     display: none !important;

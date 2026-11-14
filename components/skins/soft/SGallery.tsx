@@ -7,7 +7,7 @@ import GalleryTabs, { TabButton, TabPanel, WhenTab } from '@/components/site/Gal
 import { pad, type GalleryData } from '@/lib/routes/gallery'
 import s from './SGallery.module.css'
 
-export default function SGallery({ photos, mood }: GalleryData) {
+export default function SGallery({ photos, mood, tabs }: GalleryData) {
   return (
     <div className={s.page}>
       <section className={s.head}>
@@ -25,7 +25,7 @@ export default function SGallery({ photos, mood }: GalleryData) {
         </span>
       </section>
 
-      <GalleryTabs>
+      <GalleryTabs {...tabs}>
         <div className={s.tabs}>
           <div className={s.chips} role="tablist" aria-label="Gallery">
             <TabButton tab="photos" className={s.chip}>

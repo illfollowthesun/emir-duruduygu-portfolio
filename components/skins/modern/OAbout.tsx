@@ -1,12 +1,13 @@
 // Modernist About — OAbout.dc.html: 176px two-line name; portrait cols 1–4 (at its own ratio), lede +
 // body cols 5–9, facts + CURRENTLY + socials cols 10–12; "01 Along the way" timeline.
 import type { ReactNode } from 'react'
+import Mixes from '@/components/site/Mixes'
 import ContentImage from '@/components/site/ContentImage'
 import Prose from '@/components/site/Prose'
 import type { AboutData } from '@/lib/routes/about'
 import s from './OAbout.module.css'
 
-export default function OAbout({ about: a, email, links }: AboutData) {
+export default function OAbout({ about: a, email, links, mixes }: AboutData) {
   const facts: [string, ReactNode][] = [
     ['Name', 'Emir Duruduygu'],
     ['Loc', a.location],
@@ -93,6 +94,8 @@ export default function OAbout({ about: a, email, links }: AboutData) {
           </ol>
         </section>
       )}
+
+      <Mixes mixes={mixes} className={s.mixes} />
     </div>
   )
 }

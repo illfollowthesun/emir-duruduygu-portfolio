@@ -2,6 +2,7 @@
 // long) and one-liner; STATUS / YEAR / KIND / TOOLS strip; the photo contained on a dark panel |
 // ABOUT THE PROJECT; the drawing on a white card (Fig. 02); DESIGN LOG "How it's going"; NEXT PROJECT.
 import Link from 'next/link'
+import { phText } from '@/lib/content/util'
 import ContentImage from '@/components/site/ContentImage'
 import Inlines from '@/components/site/Inlines'
 import type { Block } from '@/lib/content/types'
@@ -42,7 +43,8 @@ function About({ blocks }: { blocks: Block[] }) {
 export default function OrigProject({ item: p, index, next, total }: ProjectData) {
   const ph = p.ph ?? { w: 1, h: 1 }
   const long = p.name.length > 12
-  const cap = p.img ? `Fig. 01 — ${p.img.cap}` : 'Fig. 01 — [Photo — placeholder]'
+  const phCap = phText(p.empty, '[Photo — placeholder]', '')
+  const cap = p.img ? `Fig. 01 — ${p.img.cap}` : phCap ? `Fig. 01 — ${phCap}` : 'Fig. 01'
   const spec: [string, string][] = [
     ['STATUS', p.status],
     ['YEAR', p.year],
@@ -79,7 +81,7 @@ export default function OrigProject({ item: p, index, next, total }: ProjectData
             <ContentImage image={p.img} alt={p.img.cap} className={s.img} eager sizes="(max-width: 760px) calc(100vw - 80px), 620px" />
           ) : (
             <span className={s.ph} style={{ aspectRatio: `${ph.w} / ${ph.h}`, width: `min(100%, ${Math.round((520 * ph.w) / ph.h)}px)` }}>
-              {ph.w}:{ph.h} · photo placeholder
+              {phText(p.empty, `${ph.w}:${ph.h} · photo placeholder`)}
             </span>
           )}
         </div>

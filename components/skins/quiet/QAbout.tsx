@@ -1,6 +1,7 @@
 // Quiet About — QAbout.dc.html: the portrait as a taped print and a CURRENTLY note; about.txt (lede +
 // text); readme (facts) and contact (email + links) windows.
 import type { ReactNode } from 'react'
+import Mixes from '@/components/site/Mixes'
 import ContentImage from '@/components/site/ContentImage'
 import Prose from '@/components/site/Prose'
 import { ratio } from '@/lib/content/util'
@@ -8,7 +9,7 @@ import type { AboutData } from '@/lib/routes/about'
 import Window from './Window'
 import s from './QAbout.module.css'
 
-export default function QAbout({ about: a, email, links }: AboutData) {
+export default function QAbout({ about: a, email, links, mixes }: AboutData) {
   const now = a.currently || '[placeholder]'
   const facts: [string, ReactNode][] = [
     ['Name', 'Emir Duruduygu'],
@@ -94,6 +95,8 @@ export default function QAbout({ about: a, email, links }: AboutData) {
           </Window>
         </div>
       </div>
+
+      <Mixes mixes={mixes} className={s.mixes} />
     </div>
   )
 }

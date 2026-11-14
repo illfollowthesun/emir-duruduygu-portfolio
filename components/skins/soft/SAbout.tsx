@@ -1,12 +1,13 @@
 // Soft Club About — SAbout.dc.html: the maker as release DD-00 (the portrait on the jewel-case cover),
 // a mail button; "credits" and "now" (what's being built, the latest entry, shooting, listening).
 import Link from 'next/link'
+import Mixes from '@/components/site/Mixes'
 import type { AboutData } from '@/lib/routes/about'
 import JewelCase from './JewelCase'
 import SoftListening from './SoftListening'
 import s from './SAbout.module.css'
 
-export default function SAbout({ about: a, email, links, building, latest }: AboutData) {
+export default function SAbout({ about: a, email, links, building, latest, mixes }: AboutData) {
   const city = a.location.split(',')[0]
   const credits: [string, string, boolean][] = [
     ['Photography', 'Emir Duruduygu', false],
@@ -103,6 +104,8 @@ export default function SAbout({ about: a, email, links, building, latest }: Abo
           </ul>
         </section>
       </div>
+
+      <Mixes mixes={mixes} className={s.mixes} />
     </div>
   )
 }

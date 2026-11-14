@@ -11,9 +11,9 @@ import s from './OGallery.module.css'
 
 const no = (i: number) => `[${pad(i + 1)}]`
 
-export default function OGallery({ photos, mood }: GalleryData) {
+export default function OGallery({ photos, mood, tabs }: GalleryData) {
   return (
-    <GalleryTabs>
+    <GalleryTabs {...tabs}>
       <PageHead
         title="Gallery"
         intro={

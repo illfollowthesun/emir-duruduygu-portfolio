@@ -3,6 +3,7 @@
 // one-liner, Kind / Year / Tools, View project), then ON THE BENCH: Lab notes.
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
+import { phText } from '@/lib/content/util'
 import ContentImage from '@/components/site/ContentImage'
 import type { LabData } from '@/lib/routes/lab'
 import Marquee from './Marquee'
@@ -41,7 +42,7 @@ export default function OrigLab({ projects, notes }: LabData) {
                   <ContentImage image={p.img} alt="" className={s.img} sizes="(max-width: 760px) calc(100vw - 80px), 560px" />
                 ) : (
                   <span className={s.ph} style={{ aspectRatio: `${ph.w} / ${ph.h}`, '--ph-d': `${Math.round((460 * ph.w) / ph.h)}px`, '--ph-m': `${Math.round((300 * ph.w) / ph.h)}px` } as CSSProperties}>
-                    {ph.w}:{ph.h} · photo placeholder
+                    {phText(p.empty, `${ph.w}:${ph.h} · photo placeholder`)}
                   </span>
                 )}
               </Link>

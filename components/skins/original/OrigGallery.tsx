@@ -6,9 +6,9 @@ import GalleryTabs, { TabButton, TabPanel } from '@/components/site/GalleryTabs'
 import { pad, type GalleryData } from '@/lib/routes/gallery'
 import s from './OrigGallery.module.css'
 
-export default function OrigGallery({ photos, mood }: GalleryData) {
+export default function OrigGallery({ photos, mood, tabs }: GalleryData) {
   return (
-    <GalleryTabs>
+    <GalleryTabs {...tabs}>
       <div className={s.page}>
         <p className={s.kicker}>COLLECTION</p>
         <h1 className={s.h1}>Gallery</h1>

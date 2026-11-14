@@ -14,7 +14,7 @@ const k = (i: number) => KS[i % KS.length]
 const columns = <T,>(items: T[], n: number) =>
   Array.from({ length: n }, (_, c) => items.map((item, i) => ({ item, i })).filter(({ i }) => i % n === c))
 
-export default function QGallery({ photos, mood }: GalleryData) {
+export default function QGallery({ photos, mood, tabs }: GalleryData) {
   return (
     <div className={s.page}>
       <section className={s.intro}>
@@ -29,7 +29,7 @@ export default function QGallery({ photos, mood }: GalleryData) {
         </p>
       </section>
 
-      <GalleryTabs>
+      <GalleryTabs {...tabs}>
         <div className={s.mobTabs} role="tablist" aria-label="Gallery">
           <TabButton tab="photos" className={s.mobTab}>
             Photographs

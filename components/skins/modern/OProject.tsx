@@ -2,6 +2,7 @@
 // dark image cols 1–7 (640px, contained); 01 Status (square markers, red "Now"), 02 About; the drawing
 // on white in a 2px box; 03 Design log; "Next project" row.
 import Link from 'next/link'
+import { phText } from '@/lib/content/util'
 import ContentImage from '@/components/site/ContentImage'
 import Prose from '@/components/site/Prose'
 import type { Figure } from '@/lib/content/types'
@@ -75,13 +76,13 @@ export default function OProject({ item: p, index, next, total }: ProjectData) {
                 <ContentImage image={p.img} alt={p.name} className={s.stageImg} sizes={containSizes(p.img.w, p.img.h, 760, 600, 100, 390)} eager />
               ) : (
                 <span className={s.ph}>
-                  <span className={s.deskOnly}>[Project photo — placeholder]</span>
+                  <span className={s.deskOnly}>{phText(p.empty, '[Project photo — placeholder]')}</span>
                 </span>
               )}
             </div>
             <figcaption className={`${s.cap} ${s.deskOnlyFlex}`}>
               <span className={s.figNo}>Fig. 01</span>
-              <span>{p.img?.cap ?? '[Caption — placeholder]'}</span>
+              <span>{p.img?.cap ?? phText(p.empty, '[Caption — placeholder]', '')}</span>
             </figcaption>
           </figure>
 

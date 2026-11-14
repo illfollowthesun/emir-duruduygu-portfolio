@@ -2,6 +2,7 @@
 // cover), spec + "Follow the build"; drawings at native ratio (FIG. 01 photo, FIG. 02 drawing on
 // paper); the build log; "next release".
 import Link from 'next/link'
+import { phText } from '@/lib/content/util'
 import ContentImage from '@/components/site/ContentImage'
 import type { ProjectData } from '@/lib/routes/lab'
 import JewelCase from './JewelCase'
@@ -76,14 +77,14 @@ export default function SProject({ item: p, index, next, total }: ProjectData) {
               ) : (
                 <div className={s.ph} style={{ aspectRatio: `${ph.w} / ${ph.h}` }}>
                   <span className={s.deskOnly}>
-                    {ph.w}:{ph.h} · placeholder
+                    {phText(p.empty, `${ph.w}:${ph.h} · placeholder`)}
                   </span>
                 </div>
               )}
             </div>
             <figcaption className={s.cap}>
               <span className={`${s.figNo} ${s.deskOnly}`}>FIG. 01</span>
-              <span>{p.img?.cap ?? '[Photograph — placeholder]'}</span>
+              <span>{p.img?.cap ?? phText(p.empty, '[Photograph — placeholder]', '')}</span>
             </figcaption>
           </figure>
           <figure className={`${s.fig} ${p.drawing ? '' : s.deskOnly}`}>
@@ -92,11 +93,11 @@ export default function SProject({ item: p, index, next, total }: ProjectData) {
                 <ContentImage image={p.drawing} alt={p.drawing.cap} className={s.drawing} sizes="(max-width: 760px) calc(100vw - 68px), 560px" />
               </div>
             ) : (
-              <div className={s.drawPh}>[Drawing — placeholder]</div>
+              <div className={s.drawPh}>{phText(p.empty, '[Drawing — placeholder]', 'Drawing coming soon')}</div>
             )}
             <figcaption className={s.cap}>
               <span className={`${s.figNo} ${s.deskOnly}`}>FIG. 02</span>
-              <span>{p.drawing?.cap ?? '[Drawing — placeholder]'}</span>
+              <span>{p.drawing?.cap ?? phText(p.empty, '[Drawing — placeholder]', '')}</span>
             </figcaption>
           </figure>
           {extra.map((f, i) => (
