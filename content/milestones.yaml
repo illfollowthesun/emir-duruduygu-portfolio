@@ -1,12 +1,19 @@
 items:
+  - year: '2026'
+    title: Started the Lab
+    text: >-
+      Began designing my own small electronic products: SLAB-100 and CHARM.
+  - year: '2026'
+    title: Volunteer researcher, MITOS Medical Tech
+    text: Biomedical sensing research at İTÜ.
   - year: '2025'
-    title: Photography Journey
+    title: Joined İTÜ Yonga
+    text: R&D team member, working on board design.
+  - year: '2025'
+    title: Started photographing the city
     text: >-
       Started exploring photography, focusing on urban and architectural
       subjects.
-  - year: '2024'
-    title: Joined ITU ROV Team
-    text: Contributing to underwater robotics as an electronics team member.
   - year: '2023'
     title: Started at ITU
     text: Began studying Electrical & Electronics Engineering.
