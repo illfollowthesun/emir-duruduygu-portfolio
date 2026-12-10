@@ -25,6 +25,7 @@ export interface CharmCopy {
   coreAlt: string
   collectionAlt: string
   newsTitle: string
+  follow: string
   newsBody: string
   consent: string
   newsLabels?: NewsletterLabels
@@ -77,6 +78,7 @@ export const COPY: Record<CharmLang, CharmCopy> = {
     coreAlt: "The bare CHARM core, front with a colour e-ink screen and back with a button and USB-C port",
     collectionAlt: "Several CHARM badges in different shells and colours, with stickers, clips and a craft knife",
     newsTitle: "Get CHARM updates",
+    follow: "Follow the project:",
     newsBody: "Be the first to hear when CHARM is ready. A few emails, only about CHARM.",
     consent: "I agree that Emir Duruduygu may email me about CHARM. I can unsubscribe anytime.",
     footerApp: "The app runs in Chrome on Android and computers. On iPhone, open it in the Bluefy browser.",
@@ -126,6 +128,7 @@ export const COPY: Record<CharmLang, CharmCopy> = {
     coreAlt: "Der nackte CHARM-Kern: vorne ein farbiges E-Ink-Display, hinten Taste und USB-C-Anschluss",
     collectionAlt: "Mehrere CHARM-Anhänger in verschiedenen Hüllen und Farben, mit Stickern, Clips und einem Bastelmesser",
     newsTitle: "CHARM-Updates bekommen",
+    follow: "Folge dem Projekt:",
     newsBody: "Erfahre als Erste:r, wenn CHARM fertig ist. Nur wenige E-Mails, nur über CHARM.",
     consent:
       "Ich bin einverstanden, dass Emir Duruduygu mir E-Mails zu CHARM schickt. Ich kann mich jederzeit abmelden.",

@@ -5,6 +5,10 @@ import { NewsletterSignup } from "@/components/newsletter-signup"
 import { IMAGES, type CharmCopy } from "./copy"
 
 const APP_URL = "https://charm-web-sigma.vercel.app"
+const CONTACT_EMAIL = "hello@duruduygu.com"
+// CHARM-359: Resend signups failed on the preview (invalid API key), so the form stays off for the stand.
+// Set to true once a test signup shows up as a contact in Resend.
+const NEWSLETTER_ON = false
 
 export function charmMetadata(c: CharmCopy): Metadata {
   return {
@@ -131,14 +135,23 @@ export function CharmLanding({ c }: { c: CharmCopy }) {
 
       {/* Newsletter */}
       <section id="updates" className="mx-auto max-w-xl scroll-mt-8 px-6 py-16">
-        <NewsletterSignup
-          variant="card"
-          source={c.lang === "en" ? "charm" : "charm-" + c.lang}
-          title={c.newsTitle}
-          description={c.newsBody}
-          consentLabel={c.consent}
-          labels={c.newsLabels}
-        />
+        {NEWSLETTER_ON ? (
+          <NewsletterSignup
+            variant="card"
+            source={c.lang === "en" ? "charm" : "charm-" + c.lang}
+            title={c.newsTitle}
+            description={c.newsBody}
+            consentLabel={c.consent}
+            labels={c.newsLabels}
+          />
+        ) : (
+          <p className="text-center font-serif text-2xl sm:text-3xl">
+            {c.follow}{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="underline decoration-[#3d5a4a] underline-offset-4 hover:text-[#3d5a4a]">
+              {CONTACT_EMAIL}
+            </a>
+          </p>
+        )}
       </section>
 
       <footer className="mx-auto max-w-6xl px-6 pb-28 pt-4 text-sm text-[#1a1a1a]/50">
