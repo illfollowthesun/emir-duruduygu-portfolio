@@ -14,6 +14,19 @@ interface NewsletterSignupProps {
   consentLabel?: string
   /** Sent to the API so the signup source is known (e.g. "charm"). */
   source?: string
+  /** Card variant texts for other languages (e.g. /charm/de). English is the default. */
+  labels?: NewsletterLabels
+}
+
+export interface NewsletterLabels {
+  placeholder: string
+  subscribe: string
+  subscribing: string
+  subscribed: string
+  privacy: string
+  success: string
+  already: string
+  error: string
 }
 
 export function NewsletterSignup({ 
@@ -23,6 +36,7 @@ export function NewsletterSignup({
   variant = "default",
   consentLabel,
   source,
+  labels,
 }: NewsletterSignupProps) {
   const [email, setEmail] = useState("")
   const [consent, setConsent] = useState(false)
@@ -55,15 +69,18 @@ export function NewsletterSignup({
       const data = await response.json()
       
       if (!response.ok) {
+        if (labels) throw new Error(response.status === 409 ? labels.already : labels.error)
         throw new Error(data.error || "Failed to subscribe")
       }
       
       setStatus("success")
-      setMessage(data.message || "Thanks for subscribing!")
+      setMessage(labels?.success || data.message || "Thanks for subscribing!")
       setEmail("")
     } catch (error) {
       setStatus("error")
-      setMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.")
+      const text = error instanceof Error ? error.message : ""
+      if (labels) setMessage(text === labels.already ? labels.already : labels.error)
+      else setMessage(text || "Something went wrong. Please try again.")
     }
   }
 
@@ -114,7 +131,7 @@ export function NewsletterSignup({
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
+            placeholder={labels?.placeholder ?? "Enter your email"}
             className="w-full px-4 py-3 bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent"
             disabled={status === "loading" || status === "success"}
           />
@@ -141,16 +158,16 @@ export function NewsletterSignup({
             {status === "loading" ? (
               <>
                 <Loader2 className="w-5 h-5 animate-spin" />
-                Subscribing...
+                {labels?.subscribing ?? "Subscribing..."}
               </>
             ) : status === "success" ? (
               <>
                 <Check className="w-5 h-5" />
-                Subscribed!
+                {labels?.subscribed ?? "Subscribed!"}
               </>
             ) : (
               <>
-                Subscribe
+                {labels?.subscribe ?? "Subscribe"}
                 <Send className="w-4 h-4" />
               </>
             )}
@@ -167,7 +184,7 @@ export function NewsletterSignup({
         </form>
         
         <p className="text-xs text-muted-foreground mt-4">
-          I respect your privacy. Unsubscribe at any time.
+          {labels?.privacy ?? "I respect your privacy. Unsubscribe at any time."}
         </p>
       </motion.div>
     )
