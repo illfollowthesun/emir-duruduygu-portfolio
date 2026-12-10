@@ -1,7 +1,9 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
+import { isCharmPath } from "@/lib/is-charm-path"
 
 interface SpotifyNowPlayingState {
   isPlaying: boolean
@@ -10,7 +12,13 @@ interface SpotifyNowPlayingState {
   songUrl?: string
 }
 
+// Hidden (and not polling Spotify) on /charm.
 export function SpotifyCornerIndicator({ className }: { className?: string }) {
+  if (isCharmPath(usePathname())) return null
+  return <SpotifyCornerIndicatorInner className={className} />
+}
+
+function SpotifyCornerIndicatorInner({ className }: { className?: string }) {
   const [track, setTrack] = useState<SpotifyNowPlayingState>({ isPlaying: false })
 
   useEffect(() => {

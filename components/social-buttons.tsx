@@ -1,8 +1,12 @@
 "use client"
 
+import { usePathname } from "next/navigation"
 import { Instagram, Linkedin, Github } from "lucide-react"
+import { isCharmPath } from "@/lib/is-charm-path"
 
 export function SocialButtons() {
+  if (isCharmPath(usePathname())) return null
+
   return (
     <div className="fixed bottom-6 right-6 z-40 flex-col gap-3 hidden md:flex">
       <a
