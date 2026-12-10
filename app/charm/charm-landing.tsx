@@ -121,8 +121,8 @@ export function CharmLanding({ c }: { c: CharmCopy }) {
           <Image
             src="/charm/make-it-yours.webp"
             alt={c.collectionAlt}
-            width={1397}
-            height={1750}
+            width={1160}
+            height={1650}
             sizes="(min-width: 768px) 50vw, 100vw"
             className="h-auto w-full rounded-3xl md:order-1"
           />
