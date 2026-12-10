@@ -1,5 +1,13 @@
+"use client"
+
+import { usePathname } from "next/navigation"
+
 // While the redesign is being built, every page shows only this notice.
+// Exception: /charm (and anything under it) is already live.
 export function UnderConstructionSplash() {
+  const pathname = usePathname()
+  if (pathname === "/charm" || pathname?.startsWith("/charm/")) return null
+
   return (
     <div
       role="status"

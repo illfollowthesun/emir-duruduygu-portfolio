@@ -1553,3 +1553,9 @@ a {
     margin-top: 1cm;
   }
 }
+
+/* /charm is live while the rest of the site shows the under-construction splash;
+   the root layout locks body scrolling for the splash, so unlock it on this page. */
+body:has(#charm-page) {
+  overflow: auto;
+}

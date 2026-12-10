@@ -4,8 +4,13 @@ function normalizeEmail(value: unknown) {
   return String(value || "").trim().toLowerCase()
 }
 
+// Resend renamed Audiences to Segments; accept either variable name.
+function audienceId() {
+  return process.env.RESEND_AUDIENCE_ID || process.env.RESEND_SEGMENT_ID || ""
+}
+
 function hasNewsletterConfig() {
-  return Boolean(process.env.RESEND_API_KEY && process.env.RESEND_AUDIENCE_ID)
+  return Boolean(process.env.RESEND_API_KEY && audienceId())
 }
 
 export async function POST(request: NextRequest) {
@@ -20,16 +25,24 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Forms that ask for consent (GDPR) send it; refuse the signup unless it is true.
+    if (body && "consent" in body && body.consent !== true) {
+      return NextResponse.json(
+        { error: "Please tick the consent box to subscribe." },
+        { status: 400 }
+      )
+    }
+
     if (!hasNewsletterConfig()) {
       return NextResponse.json(
         {
-          error: "Newsletter not configured. Please set RESEND_API_KEY and RESEND_AUDIENCE_ID.",
+          error: "Newsletter not configured. Please set RESEND_API_KEY and RESEND_AUDIENCE_ID (or RESEND_SEGMENT_ID).",
         },
         { status: 503 }
       )
     }
 
-    const response = await fetch(`https://api.resend.com/audiences/${process.env.RESEND_AUDIENCE_ID}/contacts`, {
+    const response = await fetch(`https://api.resend.com/audiences/${audienceId()}/contacts`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${process.env.RESEND_API_KEY}`,

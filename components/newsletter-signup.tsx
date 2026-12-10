@@ -10,22 +10,31 @@ interface NewsletterSignupProps {
   description?: string
   className?: string
   variant?: "default" | "minimal" | "card"
+  /** When set, a required consent checkbox with this label is shown (GDPR). */
+  consentLabel?: string
+  /** Sent to the API so the signup source is known (e.g. "charm"). */
+  source?: string
 }
 
 export function NewsletterSignup({ 
   title = "Stay updated",
   description = "Get notified about new posts and projects. No spam, unsubscribe anytime.",
   className,
-  variant = "default"
+  variant = "default",
+  consentLabel,
+  source,
 }: NewsletterSignupProps) {
   const [email, setEmail] = useState("")
+  const [consent, setConsent] = useState(false)
+  const needsConsent = Boolean(consentLabel)
+  const consentMissing = needsConsent && !consent
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
   const [message, setMessage] = useState("")
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
-    if (!email) return
+    if (!email || consentMissing) return
     
     setStatus("loading")
     setMessage("")
@@ -36,7 +45,11 @@ export function NewsletterSignup({
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email: email.trim() }),
+        body: JSON.stringify({
+          email: email.trim(),
+          ...(needsConsent ? { consent } : {}),
+          ...(source ? { source } : {}),
+        }),
       })
       
       const data = await response.json()
@@ -105,10 +118,24 @@ export function NewsletterSignup({
             className="w-full px-4 py-3 bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent"
             disabled={status === "loading" || status === "success"}
           />
-          
+
+          {consentLabel && (
+            <label className="flex items-start gap-3 text-sm text-muted-foreground text-left cursor-pointer">
+              <input
+                type="checkbox"
+                required
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+                disabled={status === "loading" || status === "success"}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-foreground"
+              />
+              <span>{consentLabel}</span>
+            </label>
+          )}
+
           <button
             type="submit"
-            disabled={status === "loading" || status === "success" || !email}
+            disabled={status === "loading" || status === "success" || !email || consentMissing}
             className="w-full px-6 py-3 bg-foreground text-background font-medium rounded-lg hover:bg-foreground/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {status === "loading" ? (
