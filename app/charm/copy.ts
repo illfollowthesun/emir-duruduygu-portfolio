@@ -81,7 +81,7 @@ export const COPY: Record<CharmLang, CharmCopy> = {
     follow: "Follow the project:",
     newsBody: "Be the first to hear when CHARM is ready. A few emails, only about CHARM.",
     consent: "I agree that Emir Duruduygu may email me about CHARM. I can unsubscribe anytime.",
-    footerApp: "The app runs in Chrome on Android and computers. On iPhone, open it in the Bluefy browser.",
+    footerApp: "Works in Chrome on Android and computers. On iPhone? Ask me for a demo.",
   },
   de: {
     lang: "de",
@@ -142,7 +142,7 @@ export const COPY: Record<CharmLang, CharmCopy> = {
       already: "Diese E-Mail-Adresse ist schon angemeldet.",
       error: "Das hat nicht geklappt. Bitte versuch es gleich nochmal.",
     },
-    footerApp: "Die App läuft in Chrome auf Android und am Computer. Auf dem iPhone öffnest du sie im Bluefy-Browser.",
+    footerApp: "Funktioniert in Chrome auf Android und am Computer. Auf dem iPhone? Frag mich nach einer Demo.",
   },
 }
 

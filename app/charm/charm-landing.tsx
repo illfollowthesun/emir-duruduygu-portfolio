@@ -5,7 +5,7 @@ import { NewsletterSignup } from "@/components/newsletter-signup"
 import { IMAGES, type CharmCopy } from "./copy"
 
 const APP_URL = "https://charm-web-sigma.vercel.app"
-const CONTACT_EMAIL = "hello@duruduygu.com"
+const CONTACT_EMAIL = "emir@duruduygu.com"
 // CHARM-359: Resend signups failed on the preview (invalid API key), so the form stays off for the stand.
 // Set to true once a test signup shows up as a contact in Resend.
 const NEWSLETTER_ON = false
@@ -118,8 +118,8 @@ export function CharmLanding({ c }: { c: CharmCopy }) {
               alt={c.coreAlt}
               width={1397}
               height={1750}
-              sizes="(min-width: 768px) 25vw, 60vw"
-              className="mt-8 h-auto w-2/3 max-w-xs rounded-2xl"
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="mt-8 h-auto w-full rounded-3xl"
             />
           </div>
           <Image
