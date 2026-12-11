@@ -9,6 +9,8 @@ const CONTACT_EMAIL = "emir@duruduygu.com"
 // CHARM-359: Resend signups failed on the preview (invalid API key), so the form stays off for the stand.
 // Set to true once a test signup shows up as a contact in Resend.
 const NEWSLETTER_ON = false
+const UPDATES_MAILTO = (lang: string) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(lang === "de" ? "CHARM Updates" : "CHARM updates")}&body=${encodeURIComponent(lang === "de" ? "Bitte halte mich über CHARM auf dem Laufenden." : "Please keep me posted about CHARM.")}`
 
 export function charmMetadata(c: CharmCopy): Metadata {
   return {
@@ -61,7 +63,7 @@ export function CharmLanding({ c }: { c: CharmCopy }) {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
-              href="#updates"
+              href={UPDATES_MAILTO(c.lang)}
               className="inline-flex items-center gap-2 rounded-full border border-[#1a1a1a]/20 px-6 py-3 font-medium transition-colors hover:border-[#1a1a1a]"
             >
               {c.getUpdates}
@@ -147,7 +149,7 @@ export function CharmLanding({ c }: { c: CharmCopy }) {
         ) : (
           <p className="text-center font-serif text-2xl sm:text-3xl">
             {c.follow}{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="underline decoration-[#3d5a4a] underline-offset-4 hover:text-[#3d5a4a]">
+            <a href={UPDATES_MAILTO(c.lang)} className="underline decoration-[#3d5a4a] underline-offset-4 hover:text-[#3d5a4a]">
               {CONTACT_EMAIL}
             </a>
           </p>
